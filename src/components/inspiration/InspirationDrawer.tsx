@@ -48,7 +48,7 @@ export function InspirationDrawer({
         onClick={onClose}
       />
 
-      <aside className="animate-slide-in-right relative flex h-[100dvh] w-full flex-col border-l border-travertine bg-washi sm:max-w-md">
+      <aside className="animate-slide-in-right relative flex h-[100dvh] w-full flex-col border-l border-travertine bg-washi sm:max-w-lg">
         {/* Sticky Header */}
         <div className="flex h-16 shrink-0 items-center justify-between border-b border-travertine px-5 sm:px-6">
           <div className="flex items-center gap-2.5">

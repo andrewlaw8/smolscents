@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { ChevronUp, X } from "lucide-react";
+import { ChevronUp, FlaskConical, Share2, X } from "lucide-react";
+import { BRAND } from "@/config/brand";
 import { formatPrice } from "@/lib/fragrance-utils";
 import type { BottleOption, Note, NoteTier } from "@/types/fragrance";
 import { AccordSummaryContent } from "./AccordSummaryContent";
@@ -15,9 +16,12 @@ interface MobileAccordBarProps {
   baseNotes: Note[];
   inspiredByLabel?: string | null;
   totalNotes: number;
+  trioSlotCount: number;
   onRemoveNote: (noteId: string, tier: NoteTier) => void;
   onResetBlend: () => void;
   onAddToBag: () => void;
+  onSaveToTrio: () => void;
+  onOpenFormulaCard: () => void;
 }
 
 export function MobileAccordBar({
@@ -29,9 +33,12 @@ export function MobileAccordBar({
   baseNotes,
   inspiredByLabel,
   totalNotes,
+  trioSlotCount,
   onRemoveNote,
   onResetBlend,
   onAddToBag,
+  onSaveToTrio,
+  onOpenFormulaCard,
 }: MobileAccordBarProps) {
   const [sheetOpen, setSheetOpen] = useState(false);
 
@@ -52,11 +59,12 @@ export function MobileAccordBar({
   }, [sheetOpen]);
 
   const canAdd = totalNotes > 0;
+  const trioFull = trioSlotCount >= BRAND.discoveryTrioMaxSlots;
 
   return (
     <>
       {/* Fixed Sticky Bottom Accord Summary Bar (< lg only) */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-travertine bg-washi/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)] lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-travertine bg-washi/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 py-3">
           {/* Left: Summary & View Accord Trigger */}
           <button
@@ -116,9 +124,7 @@ export function MobileAccordBar({
           <div className="animate-slide-in-up relative flex max-h-[85dvh] w-full flex-col rounded-t-[4px] border-t border-travertine bg-washi">
             {/* Sheet Sticky Header */}
             <div className="flex h-14 shrink-0 items-center justify-between border-b border-travertine px-5">
-              <div>
-                <p className="atelier-label text-sumi">Your Accord</p>
-              </div>
+              <p className="atelier-label text-sumi">Your Accord</p>
               <button
                 type="button"
                 id="mobile-sheet-close"
@@ -143,10 +149,28 @@ export function MobileAccordBar({
                 onRemoveNote={onRemoveNote}
                 onResetBlend={onResetBlend}
               />
+
+              {/* Share / Formula Card Button */}
+              <button
+                type="button"
+                id="mobile-share-formula-card"
+                onClick={() => {
+                  setSheetOpen(false);
+                  onOpenFormulaCard();
+                }}
+                className="mt-5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[2px] border border-travertine bg-washi px-4 text-xs uppercase tracking-[0.16em] text-sumi transition-colors hover:border-sumi"
+              >
+                <Share2 className="h-3.5 w-3.5 text-champagne" strokeWidth={1.25} />
+                <span>Share / Formula Card</span>
+              </button>
             </div>
 
             {/* Sticky Sheet CTA Footer */}
-            <div className="shrink-0 border-t border-travertine bg-washi px-5 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+            <div className="shrink-0 space-y-2.5 border-t border-travertine bg-washi px-5 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+              <p className="text-center text-[11px] italic leading-snug text-stone">
+                {BRAND.perfumerOversightLine}
+              </p>
+
               <button
                 type="button"
                 disabled={!canAdd}
@@ -164,6 +188,35 @@ export function MobileAccordBar({
                   ? `Add Custom Blend to Bag — ${formatPrice(bottle.priceCents)}`
                   : "Select at Least 1 Note to Continue"}
               </button>
+
+              <button
+                type="button"
+                id="mobile-save-trio-cta"
+                disabled={!canAdd || trioFull}
+                onClick={() => {
+                  onSaveToTrio();
+                  setSheetOpen(false);
+                }}
+                className={`flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[2px] border px-3 text-[11px] uppercase tracking-[0.12em] whitespace-nowrap transition-colors ${
+                  canAdd && !trioFull
+                    ? "border-champagne bg-washi text-sumi hover:bg-[#C5A059]/[0.10]"
+                    : "cursor-not-allowed border-travertine bg-linen/50 text-stone"
+                }`}
+              >
+                <FlaskConical className="h-3.5 w-3.5 shrink-0 text-champagne" strokeWidth={1.25} />
+                <span>
+                  {`Save to Trio · 3 × 5ml — ${formatPrice(
+                    BRAND.discoveryTrioPriceCents
+                  )}`}
+                </span>
+                <span className="shrink-0 font-mono text-[10px] text-stone">
+                  {trioSlotCount}/{BRAND.discoveryTrioMaxSlots}
+                </span>
+              </button>
+              <p className="text-center text-[10px] text-stone">
+                Includes a {formatPrice(BRAND.discoveryTrioCreditCents)} credit
+                toward your favorite full-size bottle.
+              </p>
             </div>
           </div>
         </div>

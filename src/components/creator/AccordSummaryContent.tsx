@@ -1,13 +1,14 @@
 "use client";
 
 import React from "react";
-import { RotateCcw, X } from "lucide-react";
+import { Check, RotateCcw, X } from "lucide-react";
 import { BRAND } from "@/config/brand";
 import {
   computeScentProfile,
   generateFormulaCode,
   TIER_META,
 } from "@/lib/fragrance-utils";
+import { evaluateAccordBalance } from "@/lib/fragrance/balance";
 import type { BottleOption, Note, NoteTier } from "@/types/fragrance";
 import { BottlePreviewSvg } from "./BottlePreviewSvg";
 
@@ -37,6 +38,7 @@ export function AccordSummaryContent({
   const allSelectedNotes = [...topNotes, ...heartNotes, ...baseNotes];
   const profile = computeScentProfile(allSelectedNotes);
   const formulaCode = generateFormulaCode(allSelectedNotes.map((n) => n.id));
+  const balanceHint = evaluateAccordBalance(topNotes, heartNotes, baseNotes);
 
   const tiers: { tier: NoteTier; items: Note[] }[] = [
     { tier: "top", items: topNotes },
@@ -48,7 +50,7 @@ export function AccordSummaryContent({
     <div className="space-y-6">
       {/* Live SVG Bottle Preview Plinth */}
       <div className="relative flex flex-col items-center rounded-[2px] border border-travertine bg-linen/55 px-4 pb-5 pt-6">
-        <div className="flex w-full items-center justify-between text-[10px] font-mono uppercase tracking-[0.14em] text-stone">
+        <div className="flex w-full items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-stone">
           <span>{formulaCode}</span>
           <span>
             {bottle.volumeMl}ML · {BRAND.concentrationLabel}
@@ -133,6 +135,29 @@ export function AccordSummaryContent({
           ))}
         </div>
       </div>
+
+      {/* Rule-Based Editorial Accord Balance Hint */}
+      {balanceHint && (
+        <div
+          id="accord-balance-hint"
+          role="status"
+          aria-live="polite"
+          className="animate-fade-in rounded-[2px] border-l-2 border-champagne bg-linen/60 px-3.5 py-2.5"
+        >
+          <div className="flex items-start gap-2">
+            {balanceHint.isBalanced && (
+              <Check
+                className="mt-0.5 h-3.5 w-3.5 shrink-0 text-champagne"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+            )}
+            <p className="text-[11px] leading-relaxed text-sumi/90">
+              {balanceHint.message}
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* Scent Profile Breakdown */}
       <div>

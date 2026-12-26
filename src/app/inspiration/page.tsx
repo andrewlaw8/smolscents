@@ -8,7 +8,7 @@ import { InspirationBrowser } from "@/components/inspiration/InspirationBrowser"
 export const metadata: Metadata = {
   title: "Olfactory Reference Library",
   description:
-    "Explore the architectural pyramids of ten modern perfumery icons and remix their notes directly into your custom formula.",
+    "Explore the architectural pyramids of fifty modern perfumery icons across fifteen houses and remix their accords inside The Atelier.",
 };
 
 export default async function InspirationPage() {
@@ -29,10 +29,11 @@ export default async function InspirationPage() {
             <em className="italic">Olfactory</em> REFERENCE LIBRARY
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-stone">
-            Great compositions are built on timeless structural tensions—cool
-            spice against warm timber, crisp citrus over mineral skin. Study
-            these modern benchmarks, inspect their note pyramids, and load any
-            accord into The Atelier as a starting canvas.
+            Great compositions rest on quiet structural tensions—cool spice
+            against warm timber, crisp tea over mineral skin. Browse fifty
+            modern icons across fifteen houses, study their authentic note
+            pyramids, and load a harmonious starting accord straight into The
+            Atelier.
           </p>
         </div>
 

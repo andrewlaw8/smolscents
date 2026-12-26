@@ -34,15 +34,23 @@ export interface BottleOption {
   description: string;
 }
 
+export interface ReferenceNoteLayers {
+  top: string[];
+  heart: string[];
+  base: string[];
+}
+
 export interface ReferenceFragrance {
   id: string;
   brand: string;
   name: string;
+  primaryFamily: ScentFamily;
+  swatchColor: string;
+  swatchName: string;
   vibeTags: string[];
   description: string;
-  topNoteIds: string[];
-  heartNoteIds: string[];
-  baseNoteIds: string[];
+  displayNotes: ReferenceNoteLayers;
+  mappedNoteIds: ReferenceNoteLayers;
 }
 
 export interface CatalogProduct {
@@ -81,21 +89,54 @@ export interface BlendDraft {
   inspiredById?: string | null;
 }
 
+export interface DiscoveryTrioSlot {
+  slotId: string;
+  blend: CustomBlend;
+  noteNames: ReferenceNoteLayers;
+}
+
+export interface DiscoveryTrio {
+  id: string;
+  slots: DiscoveryTrioSlot[];
+  priceCents: number;
+  creditValueCents: number;
+}
+
+export interface VaultFormula {
+  code: string;
+  customName: string;
+  dedicationLine?: string;
+  bottleId: string;
+  topNoteIds: string[];
+  heartNoteIds: string[];
+  baseNoteIds: string[];
+  compoundedDate: string;
+  compoundedAt: string;
+  perfumerNotes: string;
+}
+
+export interface GiftBoxItem {
+  id: string;
+  name: string;
+  subtitle: string;
+  recipientName?: string;
+  giftNote?: string;
+  voucherVolumeMl: BottleVolumeMl;
+}
+
 export type BagItem =
   | {
       kind: "custom";
       id: string;
       quantity: number;
       unitPriceCents: number;
+      isRefill?: boolean;
+      originalUnitPriceCents?: number;
       blend: CustomBlend;
       bottleName: string;
       bottleShape: BottleShape;
       volumeMl: BottleVolumeMl;
-      noteNames: {
-        top: string[];
-        heart: string[];
-        base: string[];
-      };
+      noteNames: ReferenceNoteLayers;
     }
   | {
       kind: "catalog";
@@ -103,6 +144,20 @@ export type BagItem =
       quantity: number;
       unitPriceCents: number;
       product: CatalogProduct;
+    }
+  | {
+      kind: "trio";
+      id: string;
+      quantity: number;
+      unitPriceCents: number;
+      trio: DiscoveryTrio;
+    }
+  | {
+      kind: "gift";
+      id: string;
+      quantity: number;
+      unitPriceCents: number;
+      giftBox: GiftBoxItem;
     };
 
 export interface ScentProfileSegment {

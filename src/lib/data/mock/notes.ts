@@ -6,7 +6,7 @@ export const MOCK_NOTES: Note[] = [
   // =========================================================================
   {
     id: "top-yuzu",
-    slug: "japanese-yuzu",
+    slug: "yuzu",
     name: "Yuzu",
     tier: "top",
     family: "Citrus",
@@ -17,7 +17,7 @@ export const MOCK_NOTES: Note[] = [
   },
   {
     id: "top-bergamot",
-    slug: "calabrian-bergamot",
+    slug: "bergamot",
     name: "Calabrian Bergamot",
     tier: "top",
     family: "Citrus",
@@ -27,37 +27,15 @@ export const MOCK_NOTES: Note[] = [
     origin: "Calabria, Italy",
   },
   {
-    id: "top-pink-pepper",
-    slug: "pink-pepper",
-    name: "Pink Pepper",
+    id: "top-white-tea",
+    slug: "white-tea",
+    name: "White Tea",
     tier: "top",
-    family: "Spicy",
+    family: "Green",
     description:
-      "Effervescent rosy spice that lifts an opening with dry, crystalline warmth.",
-    intensity: 3,
-    origin: "Réunion Island",
-  },
-  {
-    id: "top-cardamom",
-    slug: "green-cardamom",
-    name: "Green Cardamom",
-    tier: "top",
-    family: "Spicy",
-    description:
-      "Cool, resinous crushed pods offering an aristocratic aromatic chill.",
-    intensity: 4,
-    origin: "Alta Verapaz, Guatemala",
-  },
-  {
-    id: "top-saffron",
-    slug: "persian-saffron",
-    name: "Saffron",
-    tier: "top",
-    family: "Spicy",
-    description:
-      "Luminous red stigma threads with a mineral, suede-like golden radiance.",
-    intensity: 5,
-    origin: "Khorasan, Iran",
+      "Steamed silver needle buds unfolding with whisper-soft linen airiness and serene poise.",
+    intensity: 2,
+    origin: "Fujian, China",
   },
   {
     id: "top-fig-leaf",
@@ -83,18 +61,51 @@ export const MOCK_NOTES: Note[] = [
   },
   {
     id: "top-sea-salt",
-    slug: "mineral-sea-salt",
+    slug: "sea-salt",
     name: "Sea Salt",
     tier: "top",
     family: "Green",
     description:
-      "Saline coastal mist over wet granite, clean and windswept without sweetness.",
+      "Saline coastal mist over wet granite—clean, mineral, and windswept without sweetness.",
     intensity: 2,
     origin: "Brittany, France",
   },
   {
+    id: "top-pink-pepper",
+    slug: "pink-pepper",
+    name: "Pink Pepper",
+    tier: "top",
+    family: "Spicy",
+    description:
+      "Effervescent rosy spice that lifts an opening with dry, crystalline warmth.",
+    intensity: 3,
+    origin: "Réunion Island",
+  },
+  {
+    id: "top-cardamom",
+    slug: "cardamom",
+    name: "Green Cardamom",
+    tier: "top",
+    family: "Spicy",
+    description:
+      "Cool, resinous crushed pods offering an aristocratic aromatic chill.",
+    intensity: 4,
+    origin: "Alta Verapaz, Guatemala",
+  },
+  {
+    id: "top-saffron",
+    slug: "saffron",
+    name: "Saffron",
+    tier: "top",
+    family: "Spicy",
+    description:
+      "Luminous red stigma threads with a mineral, suede-like golden radiance.",
+    intensity: 5,
+    origin: "Khorasan, Iran",
+  },
+  {
     id: "top-neroli",
-    slug: "tunisian-neroli",
+    slug: "neroli",
     name: "Neroli",
     tier: "top",
     family: "Floral",
@@ -103,24 +114,13 @@ export const MOCK_NOTES: Note[] = [
     intensity: 3,
     origin: "Nabeul, Tunisia",
   },
-  {
-    id: "top-crisp-pear",
-    slug: "nashi-pear",
-    name: "Nashi Pear",
-    tier: "top",
-    family: "Gourmand",
-    description:
-      "Translucent orchard fruit chilled by morning dew—subtle, crisp, and weightless.",
-    intensity: 2,
-    origin: "Nagano, Japan",
-  },
 
   // =========================================================================
   // HEART NOTES (10)
   // =========================================================================
   {
-    id: "heart-hinoki-cypress",
-    slug: "hinoki-cypress",
+    id: "heart-hinoki",
+    slug: "hinoki",
     name: "Hinoki Cypress",
     tier: "heart",
     family: "Woody",
@@ -130,26 +130,26 @@ export const MOCK_NOTES: Note[] = [
     origin: "Kiso Valley, Japan",
   },
   {
-    id: "heart-guaiac-wood",
-    slug: "guaiac-wood",
-    name: "Guaiac Wood",
+    id: "heart-hojicha",
+    slug: "hojicha",
+    name: "Hojicha",
     tier: "heart",
     family: "Woody",
     description:
-      "Dense, faintly smoky heartwood imparting velvety embers and sculptural depth.",
-    intensity: 4,
-    origin: "Gran Chaco, Paraguay",
+      "Slow-roasted Uji tea leaves revealing toasted rice warmth, dry bark, and calm embers.",
+    intensity: 3,
+    origin: "Uji, Kyoto",
   },
   {
-    id: "heart-white-tea",
-    slug: "silver-needle-white-tea",
-    name: "White Tea",
+    id: "heart-matcha",
+    slug: "matcha",
+    name: "Matcha",
     tier: "heart",
     family: "Green",
     description:
-      "Delicate steamed tea buds with whisper-soft linen airiness and serene poise.",
-    intensity: 2,
-    origin: "Fujian, China",
+      "Shade-grown ceremonial green tea powder—creamy, umami-tinted, and quietly restorative.",
+    intensity: 3,
+    origin: "Nishio, Japan",
   },
   {
     id: "heart-clary-sage",
@@ -163,19 +163,8 @@ export const MOCK_NOTES: Note[] = [
     origin: "Provence, France",
   },
   {
-    id: "heart-green-fig",
-    slug: "wild-green-fig",
-    name: "Green Fig",
-    tier: "heart",
-    family: "Green",
-    description:
-      "Unripe orchard pulp balanced between creamy lactonic softness and crisp bark.",
-    intensity: 3,
-    origin: "Apulia, Italy",
-  },
-  {
     id: "heart-orris-root",
-    slug: "florentine-orris-root",
+    slug: "orris-root",
     name: "Orris Root",
     tier: "heart",
     family: "Floral",
@@ -185,8 +174,8 @@ export const MOCK_NOTES: Note[] = [
     origin: "Florence, Italy",
   },
   {
-    id: "heart-jasmine-sambac",
-    slug: "jasmine-sambac",
+    id: "heart-jasmine",
+    slug: "jasmine",
     name: "Jasmine Sambac",
     tier: "heart",
     family: "Floral",
@@ -196,8 +185,19 @@ export const MOCK_NOTES: Note[] = [
     origin: "Tamil Nadu, India",
   },
   {
+    id: "heart-damask-rose",
+    slug: "damask-rose",
+    name: "Damask Rose",
+    tier: "heart",
+    family: "Floral",
+    description:
+      "Cool dawn-picked petals stripped of syrup—dewy stem, soft spice, and papery poise.",
+    intensity: 4,
+    origin: "Isparta, Turkey",
+  },
+  {
     id: "heart-magnolia",
-    slug: "white-magnolia",
+    slug: "magnolia",
     name: "White Magnolia",
     tier: "heart",
     family: "Floral",
@@ -208,7 +208,7 @@ export const MOCK_NOTES: Note[] = [
   },
   {
     id: "heart-ambrette",
-    slug: "ambrette-seed",
+    slug: "ambrette",
     name: "Ambrette Seed",
     tier: "heart",
     family: "Musk",
@@ -219,7 +219,7 @@ export const MOCK_NOTES: Note[] = [
   },
   {
     id: "heart-incense",
-    slug: "kyara-incense",
+    slug: "incense",
     name: "Kyara Incense",
     tier: "heart",
     family: "Amber",
@@ -234,7 +234,7 @@ export const MOCK_NOTES: Note[] = [
   // =========================================================================
   {
     id: "base-sandalwood",
-    slug: "mysore-sandalwood",
+    slug: "sandalwood",
     name: "Sandalwood",
     tier: "base",
     family: "Woody",
@@ -245,7 +245,7 @@ export const MOCK_NOTES: Note[] = [
   },
   {
     id: "base-vetiver",
-    slug: "haitian-vetiver",
+    slug: "vetiver",
     name: "Vetiver",
     tier: "base",
     family: "Woody",
@@ -256,7 +256,7 @@ export const MOCK_NOTES: Note[] = [
   },
   {
     id: "base-cedarwood",
-    slug: "atlas-cedarwood",
+    slug: "cedarwood",
     name: "Atlas Cedarwood",
     tier: "base",
     family: "Woody",
@@ -267,7 +267,7 @@ export const MOCK_NOTES: Note[] = [
   },
   {
     id: "base-oakmoss",
-    slug: "wild-oakmoss",
+    slug: "oakmoss",
     name: "Oakmoss",
     tier: "base",
     family: "Green",
@@ -278,7 +278,7 @@ export const MOCK_NOTES: Note[] = [
   },
   {
     id: "base-ambroxan",
-    slug: "mineral-ambroxan",
+    slug: "ambroxan",
     name: "Ambroxan",
     tier: "base",
     family: "Amber",
@@ -289,7 +289,7 @@ export const MOCK_NOTES: Note[] = [
   },
   {
     id: "base-golden-amber",
-    slug: "labdanum-amber",
+    slug: "amber",
     name: "Golden Amber",
     tier: "base",
     family: "Amber",
@@ -299,9 +299,20 @@ export const MOCK_NOTES: Note[] = [
     origin: "Andalusia, Spain",
   },
   {
-    id: "base-white-musk",
-    slug: "white-musk",
-    name: "White Musk",
+    id: "base-soft-suede",
+    slug: "soft-suede",
+    name: "Soft Suede",
+    tier: "base",
+    family: "Musk",
+    description:
+      "Supple, chalky blond leather accord with brushed tactile warmth and tailored depth.",
+    intensity: 3,
+    origin: "Florence, Italy",
+  },
+  {
+    id: "base-clean-skin-musk",
+    slug: "clean-skin-musk",
+    name: "Clean Skin Musk",
     tier: "base",
     family: "Musk",
     description:
@@ -310,19 +321,8 @@ export const MOCK_NOTES: Note[] = [
     origin: "Geneva, Switzerland",
   },
   {
-    id: "base-cashmeran",
-    slug: "velvety-cashmeran",
-    name: "Cashmeran",
-    tier: "base",
-    family: "Musk",
-    description:
-      "Tactile blonde wood and soft wool molecule wrapping the dry-down in hushed luxury.",
-    intensity: 3,
-    origin: "Grasse, France",
-  },
-  {
     id: "base-tonka-bean",
-    slug: "roasted-tonka-bean",
+    slug: "tonka-bean",
     name: "Tonka Bean",
     tier: "base",
     family: "Gourmand",
@@ -332,8 +332,8 @@ export const MOCK_NOTES: Note[] = [
     origin: "Caura Basin, Venezuela",
   },
   {
-    id: "base-vanilla-bean",
-    slug: "smoked-vanilla-bean",
+    id: "base-smoked-vanilla",
+    slug: "smoked-vanilla",
     name: "Smoked Vanilla",
     tier: "base",
     family: "Gourmand",

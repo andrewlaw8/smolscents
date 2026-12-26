@@ -55,7 +55,7 @@ export function Navbar() {
           {/* Desktop Center Navigation */}
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-10 lg:flex"
+            className="hidden items-center gap-7 lg:flex xl:gap-9"
           >
             {BRAND.navLinks.map((link) => {
               const isActive =

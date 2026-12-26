@@ -17,14 +17,18 @@ import type {
   BottleOption,
   CatalogProduct,
   CustomBlend,
+  DiscoveryTrioSlot,
+  GiftBoxItem,
   Note,
   NoteTier,
   ReferenceFragrance,
+  VaultFormula,
 } from "@/types/fragrance";
 
 const STORAGE_KEYS = {
   DRAFT: "atelier_s_blend_draft_v1",
   BAG: "atelier_s_shopping_bag_v1",
+  TRIO: "atelier_s_discovery_trio_v1",
 } as const;
 
 const DEFAULT_DRAFT: BlendDraft = {
@@ -38,6 +42,7 @@ const DEFAULT_DRAFT: BlendDraft = {
 };
 
 const EMPTY_BAG: BagItem[] = [];
+const EMPTY_TRIO: DiscoveryTrioSlot[] = [];
 
 // Referentially cached external-store listeners for hydration-safe localStorage sync
 type Listener = () => void;
@@ -53,7 +58,8 @@ function subscribeStorage(listener: Listener): () => void {
     if (
       event.key === null ||
       event.key === STORAGE_KEYS.DRAFT ||
-      event.key === STORAGE_KEYS.BAG
+      event.key === STORAGE_KEYS.BAG ||
+      event.key === STORAGE_KEYS.TRIO
     ) {
       listener();
     }
@@ -163,15 +169,65 @@ function writeBag(updater: (prev: BagItem[]) => BagItem[]) {
   emitStorageChange();
 }
 
+let cachedTrioRaw: string | null | undefined;
+let cachedTrioValue: DiscoveryTrioSlot[] = EMPTY_TRIO;
+
+function getTrioSnapshot(): DiscoveryTrioSlot[] {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEYS.TRIO);
+    if (raw === cachedTrioRaw) return cachedTrioValue;
+    cachedTrioRaw = raw;
+    if (!raw) {
+      cachedTrioValue = EMPTY_TRIO;
+      return cachedTrioValue;
+    }
+    const parsed = JSON.parse(raw) as DiscoveryTrioSlot[];
+    cachedTrioValue = Array.isArray(parsed)
+      ? parsed.slice(0, BRAND.discoveryTrioMaxSlots)
+      : EMPTY_TRIO;
+    return cachedTrioValue;
+  } catch {
+    return EMPTY_TRIO;
+  }
+}
+
+function getTrioServerSnapshot(): DiscoveryTrioSlot[] {
+  return EMPTY_TRIO;
+}
+
+function writeTrio(updater: (prev: DiscoveryTrioSlot[]) => DiscoveryTrioSlot[]) {
+  const next = updater(getTrioSnapshot()).slice(0, BRAND.discoveryTrioMaxSlots);
+  try {
+    const serialized = JSON.stringify(next);
+    window.localStorage.setItem(STORAGE_KEYS.TRIO, serialized);
+    cachedTrioRaw = serialized;
+    cachedTrioValue = next;
+  } catch {
+    cachedTrioValue = next;
+  }
+  emitStorageChange();
+}
+
 interface ToggleNoteResult {
   added: boolean;
   limitReached: boolean;
   tier: NoteTier;
 }
 
+export interface LoadFormulaPayload {
+  topNoteIds: string[];
+  heartNoteIds: string[];
+  baseNoteIds: string[];
+  bottleId?: string;
+  customName?: string;
+  dedicationLine?: string;
+  inspiredById?: string | null;
+}
+
 interface AtelierContextValue {
   draft: BlendDraft;
   bagItems: BagItem[];
+  trioSlots: DiscoveryTrioSlot[];
   bagCount: number;
   bagSubtotalCents: number;
   isBagOpen: boolean;
@@ -186,8 +242,22 @@ interface AtelierContextValue {
   setCustomName: (name: string) => void;
   setDedicationLine: (line: string) => void;
   loadReferenceAccord: (reference: ReferenceFragrance) => void;
+  loadCustomFormula: (payload: LoadFormulaPayload, toastText?: string) => void;
   resetBlend: () => void;
+  saveDraftToTrio: (allNotes: Note[]) => boolean;
+  removeTrioSlot: (slotId: string) => void;
+  clearTrio: () => void;
+  addDiscoveryTrioToBag: () => void;
   addCustomBlendToBag: (bottle: BottleOption, allNotes: Note[]) => void;
+  addVaultRefillToBag: (
+    formula: VaultFormula,
+    bottle: BottleOption,
+    allNotes: Note[]
+  ) => void;
+  addGiftBoxToBag: (options: {
+    recipientName?: string;
+    giftNote?: string;
+  }) => void;
   addCatalogProductToBag: (product: CatalogProduct) => void;
   updateBagQuantity: (itemId: string, delta: number) => void;
   removeBagItem: (itemId: string) => void;
@@ -203,6 +273,24 @@ function getTierKey(
   return "baseNoteIds";
 }
 
+function resolveNoteNames(
+  ids: { top: string[]; heart: string[]; base: string[] },
+  allNotes: Note[]
+) {
+  const noteMap = new Map(allNotes.map((n) => [n.id, n.name]));
+  return {
+    top: ids.top
+      .map((id) => noteMap.get(id))
+      .filter((v): v is string => Boolean(v)),
+    heart: ids.heart
+      .map((id) => noteMap.get(id))
+      .filter((v): v is string => Boolean(v)),
+    base: ids.base
+      .map((id) => noteMap.get(id))
+      .filter((v): v is string => Boolean(v)),
+  };
+}
+
 export function AtelierProvider({ children }: { children: React.ReactNode }) {
   const draft = useSyncExternalStore(
     subscribeStorage,
@@ -213,6 +301,11 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
     subscribeStorage,
     getBagSnapshot,
     getBagServerSnapshot
+  );
+  const trioSlots = useSyncExternalStore(
+    subscribeStorage,
+    getTrioSnapshot,
+    getTrioServerSnapshot
   );
 
   const [isBagOpen, setIsBagOpen] = useState(false);
@@ -311,12 +404,43 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
     (reference: ReferenceFragrance) => {
       writeDraft((prev) => ({
         ...prev,
-        topNoteIds: reference.topNoteIds.slice(0, BRAND.maxNotesPerTier),
-        heartNoteIds: reference.heartNoteIds.slice(0, BRAND.maxNotesPerTier),
-        baseNoteIds: reference.baseNoteIds.slice(0, BRAND.maxNotesPerTier),
+        topNoteIds: reference.mappedNoteIds.top.slice(0, BRAND.maxNotesPerTier),
+        heartNoteIds: reference.mappedNoteIds.heart.slice(
+          0,
+          BRAND.maxNotesPerTier
+        ),
+        baseNoteIds: reference.mappedNoteIds.base.slice(
+          0,
+          BRAND.maxNotesPerTier
+        ),
         inspiredById: reference.id,
       }));
       showToast("Accord loaded — customize to make it yours.");
+    },
+    [showToast]
+  );
+
+  const loadCustomFormula = useCallback(
+    (payload: LoadFormulaPayload, toastText?: string) => {
+      writeDraft((prev) => ({
+        customName:
+          payload.customName !== undefined
+            ? payload.customName.slice(0, BRAND.maxCustomNameLength)
+            : prev.customName,
+        dedicationLine:
+          payload.dedicationLine !== undefined
+            ? payload.dedicationLine.slice(0, BRAND.maxDedicationLength)
+            : prev.dedicationLine,
+        bottleId: payload.bottleId ?? prev.bottleId,
+        topNoteIds: payload.topNoteIds.slice(0, BRAND.maxNotesPerTier),
+        heartNoteIds: payload.heartNoteIds.slice(0, BRAND.maxNotesPerTier),
+        baseNoteIds: payload.baseNoteIds.slice(0, BRAND.maxNotesPerTier),
+        inspiredById:
+          payload.inspiredById !== undefined ? payload.inspiredById : null,
+      }));
+      if (toastText) {
+        showToast(toastText);
+      }
     },
     [showToast]
   );
@@ -329,9 +453,105 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
     showToast("Formula cleared.");
   }, [showToast]);
 
+  const saveDraftToTrio = useCallback(
+    (allNotes: Note[]): boolean => {
+      const currentDraft = getDraftSnapshot();
+      const total =
+        currentDraft.topNoteIds.length +
+        currentDraft.heartNoteIds.length +
+        currentDraft.baseNoteIds.length;
+
+      if (total === 0) {
+        showToast("Select at least 1 note before saving to your Discovery Trio.");
+        return false;
+      }
+
+      const currentSlots = getTrioSnapshot();
+      if (currentSlots.length >= BRAND.discoveryTrioMaxSlots) {
+        showToast(
+          "Your Discovery Trio is full (3/3). Add it to your bag or remove a slot."
+        );
+        return false;
+      }
+
+      const nextIndex = currentSlots.length + 1;
+      const customName = (
+        currentDraft.customName.trim() || `STUDY NO. 0${nextIndex}`
+      ).toUpperCase();
+      const dedicationLine = currentDraft.dedicationLine.trim()
+        ? currentDraft.dedicationLine.trim().toUpperCase()
+        : undefined;
+
+      const blend: CustomBlend = {
+        id: `trio-blend-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        customName,
+        dedicationLine,
+        bottleId: currentDraft.bottleId,
+        topNoteIds: [...currentDraft.topNoteIds],
+        heartNoteIds: [...currentDraft.heartNoteIds],
+        baseNoteIds: [...currentDraft.baseNoteIds],
+        createdAt: new Date().toISOString(),
+      };
+
+      const slot: DiscoveryTrioSlot = {
+        slotId: `slot-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        blend,
+        noteNames: resolveNoteNames(
+          {
+            top: currentDraft.topNoteIds,
+            heart: currentDraft.heartNoteIds,
+            base: currentDraft.baseNoteIds,
+          },
+          allNotes
+        ),
+      };
+
+      writeTrio((prev) => [...prev, slot]);
+      showToast(
+        `"${customName}" saved to Discovery Trio (${nextIndex}/${BRAND.discoveryTrioMaxSlots}).`
+      );
+      return true;
+    },
+    [showToast]
+  );
+
+  const removeTrioSlot = useCallback((slotId: string) => {
+    writeTrio((prev) => prev.filter((slot) => slot.slotId !== slotId));
+  }, []);
+
+  const clearTrio = useCallback(() => {
+    writeTrio(() => []);
+  }, []);
+
+  const addDiscoveryTrioToBag = useCallback(() => {
+    const currentSlots = getTrioSnapshot();
+    if (currentSlots.length < BRAND.discoveryTrioMaxSlots) {
+      showToast("Fill all 3 sample slots to add your Discovery Trio.");
+      return;
+    }
+
+    const trioId = `trio-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    const newItem: BagItem = {
+      kind: "trio",
+      id: trioId,
+      quantity: 1,
+      unitPriceCents: BRAND.discoveryTrioPriceCents,
+      trio: {
+        id: trioId,
+        slots: [...currentSlots],
+        priceCents: BRAND.discoveryTrioPriceCents,
+        creditValueCents: BRAND.discoveryTrioCreditCents,
+      },
+    };
+
+    writeBag((prev) => [newItem, ...prev]);
+    writeTrio(() => []);
+    setIsBagOpen(true);
+    showToast("Custom Discovery Trio (3 × 5mL) added to your bag.");
+  }, [showToast]);
+
   const addCustomBlendToBag = useCallback(
     (bottle: BottleOption, allNotes: Note[]) => {
-      const noteMap = new Map(allNotes.map((n) => [n.id, n.name]));
       const currentDraft = getDraftSnapshot();
       const trimmedName =
         currentDraft.customName.trim() || BRAND.defaultCustomName;
@@ -360,22 +580,90 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
         bottleName: bottle.name,
         bottleShape: bottle.shape,
         volumeMl: bottle.volumeMl,
-        noteNames: {
-          top: currentDraft.topNoteIds
-            .map((id) => noteMap.get(id))
-            .filter((v): v is string => Boolean(v)),
-          heart: currentDraft.heartNoteIds
-            .map((id) => noteMap.get(id))
-            .filter((v): v is string => Boolean(v)),
-          base: currentDraft.baseNoteIds
-            .map((id) => noteMap.get(id))
-            .filter((v): v is string => Boolean(v)),
-        },
+        noteNames: resolveNoteNames(
+          {
+            top: currentDraft.topNoteIds,
+            heart: currentDraft.heartNoteIds,
+            base: currentDraft.baseNoteIds,
+          },
+          allNotes
+        ),
       };
 
       writeBag((prev) => [newItem, ...prev]);
       setIsBagOpen(true);
       showToast(`"${blend.customName}" added to your bag.`);
+    },
+    [showToast]
+  );
+
+  const addVaultRefillToBag = useCallback(
+    (formula: VaultFormula, bottle: BottleOption, allNotes: Note[]) => {
+      const discountedCents = Math.round(
+        bottle.priceCents * (1 - BRAND.refillDiscountRate)
+      );
+      const blend: CustomBlend = {
+        id: `refill-${formula.code}-${Date.now()}`,
+        customName: formula.customName.toUpperCase(),
+        dedicationLine: formula.dedicationLine?.toUpperCase(),
+        bottleId: bottle.id,
+        topNoteIds: [...formula.topNoteIds],
+        heartNoteIds: [...formula.heartNoteIds],
+        baseNoteIds: [...formula.baseNoteIds],
+        createdAt: new Date().toISOString(),
+      };
+
+      const newItem: BagItem = {
+        kind: "custom",
+        id: blend.id,
+        quantity: 1,
+        unitPriceCents: discountedCents,
+        originalUnitPriceCents: bottle.priceCents,
+        isRefill: true,
+        blend,
+        bottleName: bottle.name,
+        bottleShape: bottle.shape,
+        volumeMl: bottle.volumeMl,
+        noteNames: resolveNoteNames(
+          {
+            top: formula.topNoteIds,
+            heart: formula.heartNoteIds,
+            base: formula.baseNoteIds,
+          },
+          allNotes
+        ),
+      };
+
+      writeBag((prev) => [newItem, ...prev]);
+      setIsBagOpen(true);
+      showToast(`Refill for "${formula.customName}" (15% off) added to your bag.`);
+    },
+    [showToast]
+  );
+
+  const addGiftBoxToBag = useCallback(
+    (options: { recipientName?: string; giftNote?: string }) => {
+      const giftId = `gift-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+      const giftBox: GiftBoxItem = {
+        id: giftId,
+        name: "GIFT-A-BLEND EXPERIENCE BOX",
+        subtitle: "50ML Custom Fragrance Voucher & Keepsake Box",
+        recipientName: options.recipientName?.trim() || undefined,
+        giftNote: options.giftNote?.trim() || undefined,
+        voucherVolumeMl: 50,
+      };
+
+      const newItem: BagItem = {
+        kind: "gift",
+        id: giftId,
+        quantity: 1,
+        unitPriceCents: BRAND.giftBoxPriceCents,
+        giftBox,
+      };
+
+      writeBag((prev) => [newItem, ...prev]);
+      setIsBagOpen(true);
+      showToast("Gift-a-Blend Experience Box added to your bag.");
     },
     [showToast]
   );
@@ -442,6 +730,7 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
     () => ({
       draft,
       bagItems,
+      trioSlots,
       bagCount,
       bagSubtotalCents,
       isBagOpen,
@@ -456,8 +745,15 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
       setCustomName,
       setDedicationLine,
       loadReferenceAccord,
+      loadCustomFormula,
       resetBlend,
+      saveDraftToTrio,
+      removeTrioSlot,
+      clearTrio,
+      addDiscoveryTrioToBag,
       addCustomBlendToBag,
+      addVaultRefillToBag,
+      addGiftBoxToBag,
       addCatalogProductToBag,
       updateBagQuantity,
       removeBagItem,
@@ -465,6 +761,7 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
     [
       draft,
       bagItems,
+      trioSlots,
       bagCount,
       bagSubtotalCents,
       isBagOpen,
@@ -479,8 +776,15 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
       setCustomName,
       setDedicationLine,
       loadReferenceAccord,
+      loadCustomFormula,
       resetBlend,
+      saveDraftToTrio,
+      removeTrioSlot,
+      clearTrio,
+      addDiscoveryTrioToBag,
       addCustomBlendToBag,
+      addVaultRefillToBag,
+      addGiftBoxToBag,
       addCatalogProductToBag,
       updateBagQuantity,
       removeBagItem,
