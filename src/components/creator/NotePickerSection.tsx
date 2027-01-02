@@ -5,6 +5,7 @@ import { Check, Search, X } from "lucide-react";
 import { BRAND } from "@/config/brand";
 import { ALL_SCENT_FAMILIES, TIER_META } from "@/lib/fragrance-utils";
 import type { Note, NoteTier, ScentFamily } from "@/types/fragrance";
+import { ScentProfileBar } from "./ScentProfileBar";
 
 interface NotePickerSectionProps {
   notes: Note[];
@@ -41,6 +42,11 @@ export function NotePickerSection({
   const selectedIdSet = useMemo(
     () => new Set([...selectedTopIds, ...selectedHeartIds, ...selectedBaseIds]),
     [selectedTopIds, selectedHeartIds, selectedBaseIds]
+  );
+
+  const selectedNotes = useMemo(
+    () => notes.filter((note) => selectedIdSet.has(note.id)),
+    [notes, selectedIdSet]
   );
 
   // Filter notes by active tier, family, and search query
@@ -97,8 +103,8 @@ export function NotePickerSection({
         </p>
       </div>
 
-      {/* Sticky Tier Tabs beneath Navbar */}
-      <div className="sticky top-16 z-20 -mx-4 mt-5 border-y border-travertine bg-washi/95 px-4 backdrop-blur-md sm:-mx-6 sm:px-6 lg:static lg:mx-0 lg:mt-6 lg:border-x-0 lg:bg-transparent lg:px-0 lg:backdrop-blur-none">
+      {/* Sticky Tier Tabs & Live Composition Bar beneath Navbar */}
+      <div className="sticky top-16 z-20 -mx-4 mt-5 border-y border-travertine bg-washi/95 px-4 backdrop-blur-md sm:-mx-6 sm:px-6 lg:mx-0 lg:mt-6 lg:bg-washi/95 lg:px-0">
         <div
           role="tablist"
           aria-label="Olfactory note tiers"
@@ -147,6 +153,12 @@ export function NotePickerSection({
             );
           })}
         </div>
+
+        <ScentProfileBar
+          id="creator-live-composition-bar"
+          selectedNotes={selectedNotes}
+          variant="sticky"
+        />
       </div>
 
       {/* Scent-Family Filter Bar (Horizontally scrollable single row on mobile) & Search */}
@@ -186,7 +198,7 @@ export function NotePickerSection({
             id="note-search-input"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={`Search ${TIER_META[activeTier].label.toLowerCase()} by name, origin, or impression...`}
+            placeholder={`Search ${TIER_META[activeTier].label.toLowerCase()} by name or scent family...`}
             className="min-h-[44px] w-full rounded-[2px] border border-travertine bg-washi py-2.5 pl-10 pr-10 text-[16px] text-sumi placeholder:text-stone/70 transition-colors duration-300 focus:border-champagne focus:outline-none sm:text-sm"
           />
           {searchQuery && (

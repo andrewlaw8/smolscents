@@ -60,14 +60,11 @@ export function VesselSelectorSection({
             Vessel &amp; <em className="italic">Volume</em>
           </h2>
         </div>
-        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-stone">
-          Optical Flint Glass · Matte Sumi Cap
-        </p>
       </div>
 
       {/* Bottle Silhouette Cards */}
       <div className="mt-6">
-        <p className="atelier-label text-stone">Flacon Architecture</p>
+        <p className="atelier-label text-stone">Bottle Shape</p>
         <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
           {BOTTLE_STYLES.map((style) => {
             const isSelected = selectedBottle.shape === style.shape;
@@ -107,10 +104,7 @@ export function VesselSelectorSection({
                   <h3 className="font-serif text-lg font-medium text-sumi">
                     {style.name}
                   </h3>
-                  <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-stone">
-                    {style.subtitle}
-                  </p>
-                  <p className="mt-2 text-xs leading-relaxed text-stone">
+                  <p className="mt-1.5 text-xs leading-relaxed text-stone">
                     {style.description}
                   </p>
                 </div>

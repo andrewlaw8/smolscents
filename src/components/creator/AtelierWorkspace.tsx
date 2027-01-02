@@ -4,13 +4,13 @@ import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   BookOpen,
+  Compass,
   FlaskConical,
   Share2,
-  Sparkles,
 } from "lucide-react";
 import { BRAND } from "@/config/brand";
 import { useAtelier } from "@/context/AtelierContext";
-import { formatPrice, generateFormulaCode } from "@/lib/fragrance-utils";
+import { formatPrice } from "@/lib/fragrance-utils";
 import { decodeBlendFromSearchParams } from "@/lib/fragrance/share";
 import type { QuizResult } from "@/lib/fragrance/quiz";
 import type {
@@ -147,16 +147,6 @@ export function AtelierWorkspace({
     [draft.inspiredById, references]
   );
 
-  const formulaCode = useMemo(
-    () =>
-      generateFormulaCode([
-        ...draft.topNoteIds,
-        ...draft.heartNoteIds,
-        ...draft.baseNoteIds,
-      ]),
-    [draft.topNoteIds, draft.heartNoteIds, draft.baseNoteIds]
-  );
-
   const handleAddToBag = () => {
     if (totalNotes === 0 || !selectedBottle) return;
     addCustomBlendToBag(selectedBottle, notes);
@@ -191,44 +181,36 @@ export function AtelierWorkspace({
       {/* Editorial Atelier Top Header */}
       <div className="flex flex-col justify-between gap-6 border-b border-travertine pb-8 lg:flex-row lg:items-end">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-stone">
-            The Atelier · {BRAND.concentrationLabel} Bespoke Compounding
-          </p>
-          <h1 className="mt-2 font-serif text-4xl font-light tracking-tight text-sumi sm:text-5xl">
+          <h1 className="font-serif text-4xl font-light tracking-tight text-sumi sm:text-5xl">
             <em className="italic">Craft Your</em> SIGNATURE
           </h1>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-stone">
-            Compose a quiet, personal fragrance by balancing Top, Heart, and
-            Base raw materials—bottled to order in optical flint glass.
+            Build a custom Eau de Parfum by combining Top, Heart, and Base
+            notes, then choose your bottle and label.
           </p>
         </div>
 
         {/* Starting Pathways: Start from an Icon + 30-Second Scent Quiz */}
-        <div className="flex flex-col items-start gap-2.5 lg:items-end">
-          <div className="flex w-full flex-wrap items-center gap-2.5 lg:w-auto lg:justify-end">
-            <button
-              type="button"
-              id="start-from-icon-button"
-              onClick={() => setInspirationOpen(true)}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-[2px] border border-champagne bg-washi px-4 py-2.5 text-xs uppercase tracking-[0.16em] text-sumi transition-all duration-300 ease-out hover:bg-[#C5A059]/[0.10] sm:px-5"
-            >
-              <BookOpen className="h-4 w-4 text-champagne" strokeWidth={1.25} />
-              <span>Start from an Icon</span>
-            </button>
+        <div className="flex w-full flex-wrap items-center gap-2.5 lg:w-auto lg:justify-end">
+          <button
+            type="button"
+            id="start-from-icon-button"
+            onClick={() => setInspirationOpen(true)}
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-[2px] border border-champagne bg-washi px-4 py-2.5 text-xs uppercase tracking-[0.16em] text-sumi transition-all duration-300 ease-out hover:bg-[#C5A059]/[0.10] sm:px-5"
+          >
+            <BookOpen className="h-4 w-4 text-champagne" strokeWidth={1.25} />
+            <span>Start from an Icon</span>
+          </button>
 
-            <button
-              type="button"
-              id="open-scent-quiz-button"
-              onClick={() => setQuizOpen(true)}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-[2px] border border-travertine bg-linen/60 px-4 py-2.5 text-xs tracking-wide text-sumi transition-all duration-300 ease-out hover:border-champagne hover:bg-washi"
-            >
-              <Sparkles className="h-3.5 w-3.5 text-champagne" strokeWidth={1.25} />
-              <span>Not sure where to start? Take the 30-Second Scent Quiz</span>
-            </button>
-          </div>
-          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-stone">
-            50 Iconic Olfactory References · Guided 3-Step Starting Accord
-          </span>
+          <button
+            type="button"
+            id="open-scent-quiz-button"
+            onClick={() => setQuizOpen(true)}
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-[2px] border border-travertine bg-linen/60 px-4 py-2.5 text-xs tracking-wide text-sumi transition-all duration-300 ease-out hover:border-champagne hover:bg-washi"
+          >
+            <Compass className="h-3.5 w-3.5 text-champagne" strokeWidth={1.25} />
+            <span>Not sure where to start? Take the 30-Second Scent Quiz</span>
+          </button>
         </div>
       </div>
 
@@ -257,7 +239,6 @@ export function AtelierWorkspace({
             bottle={selectedBottle}
             customName={draft.customName}
             dedicationLine={draft.dedicationLine}
-            formulaCode={formulaCode}
             onChangeName={setCustomName}
             onChangeDedication={setDedicationLine}
           />
@@ -270,13 +251,7 @@ export function AtelierWorkspace({
         >
           <div className="rounded-[2px] border border-travertine bg-washi p-6">
             <div className="mb-5 flex items-baseline justify-between border-b border-travertine pb-4">
-              <div className="flex items-center gap-2">
-                <Sparkles
-                  className="h-3.5 w-3.5 text-champagne"
-                  strokeWidth={1.25}
-                />
-                <h2 className="atelier-label text-sumi">Your Accord</h2>
-              </div>
+              <h2 className="atelier-label text-sumi">Your Accord</h2>
               <span className="font-mono text-xs text-sumi">
                 {formatPrice(selectedBottle.priceCents)}
               </span>

@@ -99,9 +99,7 @@ export function FormulaCardModal({
   const displayName = (
     draft.customName.trim() || BRAND.defaultCustomName
   ).toUpperCase();
-  const displayDedication = (
-    draft.dedicationLine.trim() || BRAND.defaultDedication
-  ).toUpperCase();
+  const displayDedication = draft.dedicationLine.trim().toUpperCase();
 
   const handleCopyLink = async () => {
     const shareUrl = buildShareableUrl(draft, allNotes);
@@ -130,9 +128,7 @@ export function FormulaCardModal({
       <div className="animate-fade-in relative flex max-h-[90dvh] w-full max-w-lg flex-col rounded-[2px] border border-travertine bg-washi">
         {/* Header */}
         <div className="flex h-14 shrink-0 items-center justify-between border-b border-travertine px-5">
-          <span className="atelier-label text-sumi">
-            Archival Formula Card
-          </span>
+          <span className="atelier-label text-sumi">Formula Card</span>
           <button
             type="button"
             id="formula-card-close"
@@ -155,7 +151,7 @@ export function FormulaCardModal({
                     {BRAND.name}
                   </p>
                   <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-stone">
-                    {BRAND.originLine}
+                    {BRAND.eauDeParfumLabel}
                   </p>
                 </div>
                 <div className="text-right font-mono text-[11px] uppercase tracking-[0.14em] text-sumi">
@@ -168,17 +164,16 @@ export function FormulaCardModal({
 
               {/* Fragrance Name & Dedication */}
               <div className="py-7 text-center">
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-stone">
-                  Bespoke Formulation
-                </p>
-                <h2 className="mt-2 font-serif text-3xl font-normal tracking-[0.06em] text-sumi sm:text-4xl">
+                <h2 className="font-serif text-3xl font-normal tracking-[0.06em] text-sumi sm:text-4xl">
                   {displayName}
                 </h2>
-                <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.16em] text-stone">
-                  {displayDedication}
-                </p>
+                {displayDedication && (
+                  <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.16em] text-stone">
+                    {displayDedication}
+                  </p>
+                )}
                 <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-sumi/75">
-                  {`${bottle.volumeMl}ML · ${BRAND.eauDeParfumLabel} · ${bottle.name.toUpperCase()}`}
+                  {`${bottle.volumeMl}ML · ${bottle.name.toUpperCase()}`}
                 </p>
               </div>
 

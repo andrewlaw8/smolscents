@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { ChevronUp, FlaskConical, Share2, X } from "lucide-react";
 import { BRAND } from "@/config/brand";
-import { formatPrice } from "@/lib/fragrance-utils";
+import { computeScentProfile, formatPrice } from "@/lib/fragrance-utils";
 import type { BottleOption, Note, NoteTier } from "@/types/fragrance";
 import { AccordSummaryContent } from "./AccordSummaryContent";
 
@@ -42,6 +42,11 @@ export function MobileAccordBar({
 }: MobileAccordBarProps) {
   const [sheetOpen, setSheetOpen] = useState(false);
 
+  const profile = useMemo(
+    () => computeScentProfile([...topNotes, ...heartNotes, ...baseNotes]),
+    [topNotes, heartNotes, baseNotes]
+  );
+
   useEffect(() => {
     if (!sheetOpen) return;
     const prevOverflow = document.body.style.overflow;
@@ -65,6 +70,23 @@ export function MobileAccordBar({
     <>
       {/* Fixed Sticky Bottom Accord Summary Bar (< lg only) */}
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-travertine bg-washi/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden">
+        {profile.length > 0 && (
+          <div
+            className="flex h-[3px] w-full overflow-hidden bg-linen"
+            aria-hidden="true"
+          >
+            {profile.map((segment) => (
+              <div
+                key={segment.family}
+                style={{
+                  width: `${segment.percentage}%`,
+                  backgroundColor: segment.color,
+                }}
+                className="h-full shrink-0 transition-[width] duration-300 ease-out"
+              />
+            ))}
+          </div>
+        )}
         <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 py-3">
           {/* Left: Summary & View Accord Trigger */}
           <button

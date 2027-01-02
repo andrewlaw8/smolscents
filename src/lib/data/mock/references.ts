@@ -12,9 +12,9 @@ const SWATCH = {
 } as const;
 
 /**
- * 50 Curated Olfactory Reference Icons spanning 15 iconic designer and niche houses.
- * Each entry maintains authentic `displayNotes` for education alongside
- * `mappedNoteIds` mapped strictly to valid IDs in `src/lib/data/mock/notes.ts`.
+ * 50 Curated Olfactory Reference Icons spanning 15 designer and niche houses.
+ * Each entry maintains authentic `displayNotes` alongside `mappedNoteIds`
+ * mapped strictly to valid IDs in `src/lib/data/mock/notes.ts`.
  */
 export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
   // ── Le Labo (5) ────────────────────────────────────────────────────────────
@@ -24,13 +24,13 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Santal 33",
     primaryFamily: "Woody",
     ...SWATCH.cedar,
-    vibeTags: ["Dry Wood", "Suede", "Iconic"],
+    vibeTags: ["Dry Wood", "Suede", "Spiced"],
     description:
-      "An unmistakable study in cool cardamom, powdery Florentine iris, and dry Australian sandalwood over soft blond suede.",
+      "Cool green cardamom and powdery iris layered over dry sandalwood, cedar, and soft suede.",
     displayNotes: {
       top: ["Cardamom", "Violet Accord"],
       heart: ["Iris", "Ambrox", "Papyrus"],
-      base: ["Australian Sandalwood", "Cedarwood", "Leather"],
+      base: ["Sandalwood", "Cedarwood", "Leather"],
     },
     mappedNoteIds: {
       top: ["top-cardamom", "top-bergamot"],
@@ -44,9 +44,9 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Another 13",
     primaryFamily: "Musk",
     ...SWATCH.mist,
-    vibeTags: ["Skin Scent", "Editorial", "Molecular"],
+    vibeTags: ["Skin Scent", "Clean", "Mineral"],
     description:
-      "A hypnotic glossy-magazine aura built on radiant ambroxan, botanical ambrette seed, and whisper-soft skin musk.",
+      "Radiant ambroxan, botanical ambrette seed, and sheer skin musk with a crisp, paper-clean finish.",
     displayNotes: {
       top: ["Pear", "Citrus", "Apple"],
       heart: ["Ambrette Seed", "Jasmine Petals", "Moss"],
@@ -64,9 +64,9 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Thé Noir 29",
     primaryFamily: "Green",
     ...SWATCH.sage,
-    vibeTags: ["Black Tea", "Fig", "Nocturnal"],
+    vibeTags: ["Black Tea", "Fig", "Evening"],
     description:
-      "Crisp bergamot and green fig leaves melting into roasted tea warmth, dry cedar, and earthy vetiver.",
+      "Crisp bergamot and green fig leaves warming into dark roasted tea, dry cedar, and vetiver.",
     displayNotes: {
       top: ["Bergamot", "Fig", "Bay Leaf"],
       heart: ["Black Tea", "Cedarwood", "Vetiver"],
@@ -84,9 +84,9 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Thé Matcha 26",
     primaryFamily: "Green",
     ...SWATCH.sage,
-    vibeTags: ["Ceremonial", "Serene", "Creamy Wood"],
+    vibeTags: ["Matcha", "Soft Wood", "Intimate"],
     description:
-      "An intimate meditative blend of ceremonial matcha tea, soft fig leaf, bitter orange blossom, and creamy cedar.",
+      "Creamy green matcha tea and soft fig leaf resting over bitter citrus and smooth cedar.",
     displayNotes: {
       top: ["Bitter Orange", "Bergamot"],
       heart: ["Matcha Tea", "Creamy Fig"],
@@ -104,9 +104,9 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Rose 31",
     primaryFamily: "Floral",
     ...SWATCH.rose,
-    vibeTags: ["Spiced Rose", "Tailored", "Dry Smoke"],
+    vibeTags: ["Spiced Rose", "Dry Wood", "Smoky"],
     description:
-      "Centifolia rose stripped of sweetness—dressed in cool spice, dry cedarwood, amber smoke, and subtle suede.",
+      "Unsweetened rose petals dressed in cool spice, dry cedarwood, resinous smoke, and soft suede.",
     displayNotes: {
       top: ["Cumin", "Pepper"],
       heart: ["Centifolia Rose", "Cedar"],
@@ -126,9 +126,9 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Gypsy Water",
     primaryFamily: "Woody",
     ...SWATCH.sand,
-    vibeTags: ["Nomadic", "Incense", "Soft Vanilla"],
+    vibeTags: ["Citrus-Wood", "Incense", "Soft Vanilla"],
     description:
-      "Sparkling juniper and bergamot opening onto temple pine incense before settling into sandalwood and smoked vanilla.",
+      "Bright juniper and bergamot opening into pine incense, creamy sandalwood, and dry vanilla.",
     displayNotes: {
       top: ["Bergamot", "Juniper Berries", "Pepper"],
       heart: ["Incense", "Pine Needles", "Orris"],
@@ -146,9 +146,9 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Mojave Ghost",
     primaryFamily: "Floral",
     ...SWATCH.sand,
-    vibeTags: ["Sheer Floral", "Desert Air", "Powdery"],
+    vibeTags: ["Sheer Floral", "Powdery", "Clean"],
     description:
-      "A delicate desert flower rendered in botanical ambrette, porcelain magnolia, powdery iris, and creamy sandalwood.",
+      "Light botanical ambrette, sheer magnolia, powdery iris, and creamy sandalwood close to skin.",
     displayNotes: {
       top: ["Ambrette", "Sapodilla"],
       heart: ["Violet", "Sandalwood", "Magnolia"],
@@ -166,11 +166,11 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Bal d'Afrique",
     primaryFamily: "Citrus",
     ...SWATCH.yuzu,
-    vibeTags: ["Sunlit", "Crisp Vetiver", "Golden"],
+    vibeTags: ["Bright", "Vetiver", "Warm Citrus"],
     description:
-      "Effervescent citrus and orange blossom floating gracefully over luminous petals and tailored Haitian vetiver.",
+      "Sparkling citrus and orange blossom floating over soft white florals and clean vetiver.",
     displayNotes: {
-      top: ["Bergamot", "Amalfi Lemon", "Neroli"],
+      top: ["Bergamot", "Lemon", "Neroli"],
       heart: ["Violet", "Jasmine", "Cyclamen"],
       base: ["Vetiver", "Cedarwood", "Amber"],
     },
@@ -188,7 +188,7 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     ...SWATCH.mist,
     vibeTags: ["Clean Linen", "Aldehydic", "Pure"],
     description:
-      "The scent of crisp white cotton dried in mountain sunlight—rosy pink pepper, sheer damask rose, and porcelain musk.",
+      "Pressed white cotton with dry pink pepper, sheer rose petals, and soft clean musk.",
     displayNotes: {
       top: ["White Rose", "Pink Pepper", "Aldehydes"],
       heart: ["Violet", "Neroli", "Peony"],
@@ -206,9 +206,9 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Bibliothèque",
     primaryFamily: "Amber",
     ...SWATCH.terracotta,
-    vibeTags: ["Old Paper", "Suede", "Quiet Study"],
+    vibeTags: ["Old Paper", "Suede", "Warm"],
     description:
-      "Leather-bound shelves and hushed parchment warmed by velvety peach, Florentine iris, and dry smoked vanilla.",
+      "Leather-bound books and dry paper warmed by soft stone fruit, powdery iris, and smoked vanilla.",
     displayNotes: {
       top: ["Peach", "Plum"],
       heart: ["Peony", "Violet"],
@@ -228,9 +228,9 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Philosykos",
     primaryFamily: "Green",
     ...SWATCH.sage,
-    vibeTags: ["Botanical", "Fig Tree", "Mediterranean"],
+    vibeTags: ["Green", "Fig Tree", "Woody"],
     description:
-      "The entire fig grove captured in cool snapped leaves, creamy orchard shade, and sun-warmed white cedar.",
+      "Snapped green fig leaves, creamy unripe fruit, and sun-warmed white cedar bark.",
     displayNotes: {
       top: ["Fig Leaf", "Fig"],
       heart: ["Green Notes", "Coconut Accord"],
@@ -248,9 +248,9 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Orphéon",
     primaryFamily: "Woody",
     ...SWATCH.cedar,
-    vibeTags: ["Nocturnal", "Powdery Wood", "Parisian"],
+    vibeTags: ["Powdery Wood", "Juniper", "Evening"],
     description:
-      "Burnished jazz-club cedarwood cooled by gin-crisp juniper berry and softened with jasmine and roasted tonka.",
+      "Warm polished cedar cooled by crisp juniper berry and softened with jasmine and roasted tonka.",
     displayNotes: {
       top: ["Juniper Berry"],
       heart: ["Jasmine"],
@@ -268,11 +268,11 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Tam Dao",
     primaryFamily: "Woody",
     ...SWATCH.cedar,
-    vibeTags: ["Meditative", "Sandalwood", "Temple"],
+    vibeTags: ["Sandalwood", "Cypress", "Calm"],
     description:
-      "A pure architectural homage to sacred sandalwood, Japanese cypress, and hushed dry cedar.",
+      "A direct, creamy sandalwood balanced with aromatic cypress and dry cedar.",
     displayNotes: {
-      top: ["Italian Cypress", "Myrtle", "Rose"],
+      top: ["Cypress", "Myrtle", "Rose"],
       heart: ["Sandalwood", "Cedar"],
       base: ["Spices", "Amber", "White Musk"],
     },
@@ -290,11 +290,11 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     ...SWATCH.ochre,
     vibeTags: ["Dry Vanilla", "Incense", "Spiced"],
     description:
-      "Bourbon vanilla reimagined along the spice route—tempered by cool cardamom, juniper, and quiet frankincense.",
+      "Unsweetened dark vanilla tempered with cool cardamom, juniper berry, and dry frankincense.",
     displayNotes: {
       top: ["Cardamom", "Juniper", "Pink Pepper"],
       heart: ["Frankincense", "Black Tea"],
-      base: ["Bourbon Vanilla", "Ambroxan", "Cypriol"],
+      base: ["Vanilla", "Ambroxan", "Cypriol"],
     },
     mappedNoteIds: {
       top: ["top-cardamom", "top-juniper-berry", "top-pink-pepper"],
@@ -308,12 +308,12 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Fleur de Peau",
     primaryFamily: "Musk",
     ...SWATCH.rose,
-    vibeTags: ["Second Skin", "Iris", "Velvety"],
+    vibeTags: ["Second Skin", "Iris", "Soft"],
     description:
-      "Cottony skin musk lifted with sparkling pink pepper, pale ambrette seed, and three-year Florentine iris.",
+      "Cottony skin musk lifted with pink pepper, ambrette seed, and powdery iris root.",
     displayNotes: {
       top: ["Pink Pepper", "Bergamot", "Aldehydes"],
-      heart: ["Iris", "Turkish Rose"],
+      heart: ["Iris", "Rose"],
       base: ["Ambrette", "Musk", "Sandalwood"],
     },
     mappedNoteIds: {
@@ -330,9 +330,9 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Hwyl",
     primaryFamily: "Woody",
     ...SWATCH.sage,
-    vibeTags: ["Temple Forest", "Mossy", "Meditative"],
+    vibeTags: ["Smoky Forest", "Mossy", "Earthy"],
     description:
-      "Mist rising through ancient Kyoto cypress groves—resinous hinoki, quiet temple incense, oakmoss, and damp vetiver.",
+      "Damp cypress timber, dry incense smoke, dark oakmoss, and earthy vetiver.",
     displayNotes: {
       top: ["Thyme", "Elemi", "Pink Pepper"],
       heart: ["Cypress", "Suede", "Geranium"],
@@ -350,12 +350,12 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Tacit",
     primaryFamily: "Citrus",
     ...SWATCH.yuzu,
-    vibeTags: ["Crisp Yuzu", "Botanical", "Bright"],
+    vibeTags: ["Crisp Yuzu", "Herbal", "Bright"],
     description:
-      "Fresh Kochi yuzu peel energized by crushed herbs and grounded smoothly in Haitian vetiver.",
+      "Tart yuzu peel brightened with crushed green herbs and grounded in dry vetiver.",
     displayNotes: {
       top: ["Yuzu", "Citrus Notes"],
-      heart: ["Basil Grand Vert"],
+      heart: ["Basil"],
       base: ["Vetiver", "Clove"],
     },
     mappedNoteIds: {
@@ -370,9 +370,9 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Marrakech Intense",
     primaryFamily: "Spicy",
     ...SWATCH.terracotta,
-    vibeTags: ["Warm Spice", "Resinous", "Raw"],
+    vibeTags: ["Warm Spice", "Resinous", "Woody"],
     description:
-      "An untamed spice market framed in cool green cardamom, velvety rose, and deeply grounding sandalwood.",
+      "Dry cardamom and clove spice balanced with fresh rose petals and smooth sandalwood.",
     displayNotes: {
       top: ["Bergamot", "Clove", "Cardamom"],
       heart: ["Neroli", "Jasmine", "Rose"],
@@ -390,9 +390,9 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Eidesis",
     primaryFamily: "Woody",
     ...SWATCH.cedar,
-    vibeTags: ["Reflective", "Incense", "Cedar"],
+    vibeTags: ["Incense", "Dry Spice", "Cedar"],
     description:
-      "Still mirror water edged by dry black pepper, smoky frankincense, and meditative Australian sandalwood.",
+      "Dry pepper and frankincense settling cleanly into warm sandalwood and cedar.",
     displayNotes: {
       top: ["Petitgrain", "Black Pepper", "Frankincense"],
       heart: ["Cumin", "Cedar", "Frankincense"],
@@ -412,9 +412,9 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Wood Sage & Sea Salt",
     primaryFamily: "Green",
     ...SWATCH.mist,
-    vibeTags: ["Coastal", "Mineral", "Effortless"],
+    vibeTags: ["Coastal", "Mineral", "Airy"],
     description:
-      "Windswept granite cliffs translated into crisp sea salt, herbaceous clary sage, and clean driftwood musk.",
+      "Crisp sea salt, dry clary sage, and clean driftwood musk without heavy sweetness.",
     displayNotes: {
       top: ["Ambrette Seeds"],
       heart: ["Sea Salt"],
@@ -432,11 +432,11 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "English Pear & Freesia",
     primaryFamily: "Floral",
     ...SWATCH.yuzu,
-    vibeTags: ["Orchard", "Luminous", "Gentle"],
+    vibeTags: ["Fresh Floral", "Orchard", "Light"],
     description:
-      "Autumn sunlight filtering through cool white blossoms, crisp citrus tea, and soft golden amber.",
+      "Crisp fruit and sheer white florals drying down into soft musk and light amber.",
     displayNotes: {
-      top: ["King William Pear", "Melon"],
+      top: ["Pear", "Melon"],
       heart: ["Freesia", "Rose"],
       base: ["Musk", "Patchouli", "Amber"],
     },
@@ -452,12 +452,12 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Myrrh & Tonka",
     primaryFamily: "Amber",
     ...SWATCH.ochre,
-    vibeTags: ["Velvet Resin", "Warm", "Rich"],
+    vibeTags: ["Warm Resin", "Tonka", "Rich"],
     description:
-      "Resinous desert amber softened with roasted Venezuelan tonka bean and dry smoked vanilla warmth.",
+      "Warm resinous amber softened with roasted tonka bean and dry smoked vanilla.",
     displayNotes: {
       top: ["Lavender"],
-      heart: ["Omumbiri Myrrh"],
+      heart: ["Myrrh"],
       base: ["Tonka Bean", "Vanilla", "Almond"],
     },
     mappedNoteIds: {
@@ -474,9 +474,9 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Baccarat Rouge 540",
     primaryFamily: "Amber",
     ...SWATCH.terracotta,
-    vibeTags: ["Luminous", "Mineral Amber", "Radiant"],
+    vibeTags: ["Mineral Amber", "Saffron", "Warm"],
     description:
-      "Radiant crimson saffron and airy jasmine suspended in crystalline ambroxan and glowing resinous amber.",
+      "Dry saffron and airy jasmine suspended over crystalline ambroxan and warm amberwood.",
     displayNotes: {
       top: ["Saffron", "Jasmine"],
       heart: ["Amberwood", "Ambergris"],
@@ -494,9 +494,9 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Gentle Fluidity Gold",
     primaryFamily: "Gourmand",
     ...SWATCH.sand,
-    vibeTags: ["Polished", "Vanilla Musk", "Golden"],
+    vibeTags: ["Vanilla Musk", "Juniper", "Smooth"],
     description:
-      "A luminous silken veil pairing brisk juniper berry with dry smoked vanilla, soft amber, and skin musk.",
+      "Brisk juniper berry opening into warm vanilla, soft amber, and clean skin musk.",
     displayNotes: {
       top: ["Juniper Berry", "Nutmeg"],
       heart: ["Coriander Seed"],
@@ -514,12 +514,12 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Aqua Universalis",
     primaryFamily: "Citrus",
     ...SWATCH.mist,
-    vibeTags: ["Crisp Shirt", "Bright", "Minimal"],
+    vibeTags: ["Crisp Citrus", "Clean", "Bright"],
     description:
-      "Calabrian bergamot and sunlit neroli draped cleanly over crisp white magnolia and weightless skin musk.",
+      "Fresh bergamot and neroli over sheer white magnolia and light, clean skin musk.",
     displayNotes: {
-      top: ["Calabrian Bergamot", "Sicilian Lemon"],
-      heart: ["Lily of the Valley", "Sweet Mock Orange"],
+      top: ["Bergamot", "Lemon"],
+      heart: ["Lily of the Valley", "Mock Orange"],
       base: ["Musky Woods"],
     },
     mappedNoteIds: {
@@ -534,12 +534,12 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Oud Satin Mood",
     primaryFamily: "Amber",
     ...SWATCH.rose,
-    vibeTags: ["Opulent", "Velvet Rose", "Nocturnal"],
+    vibeTags: ["Amber Rose", "Deep", "Evening"],
     description:
-      "A plush silk drape of Damask rose, deep temple incense, roasted amber, and smoked vanilla pod.",
+      "Rich Damask rose layered with smoky incense, warm amber, and dark vanilla.",
     displayNotes: {
-      top: ["Violet", "Turkish Rose"],
-      heart: ["Bulgarian Rose", "Benzoin"],
+      top: ["Violet", "Rose"],
+      heart: ["Damask Rose", "Benzoin"],
       base: ["Oud", "Vanilla", "Amber"],
     },
     mappedNoteIds: {
@@ -556,11 +556,11 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Oud Wood",
     primaryFamily: "Woody",
     ...SWATCH.cedar,
-    vibeTags: ["Tailored", "Dark Timber", "Smoky"],
+    vibeTags: ["Dark Wood", "Cardamom", "Smoky"],
     description:
-      "Refined exotic woods cooled by green cardamom and anchored in dry vetiver, sandalwood, and roasted tonka.",
+      "Cool green cardamom and dry smoke anchored in sandalwood, vetiver, and roasted tonka.",
     displayNotes: {
-      top: ["Rosewood", "Cardamom", "Chinese Pepper"],
+      top: ["Rosewood", "Cardamom", "Pepper"],
       heart: ["Oud", "Sandalwood", "Vetiver"],
       base: ["Tonka Bean", "Amber", "Vanilla"],
     },
@@ -576,9 +576,9 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Santal Blush",
     primaryFamily: "Spicy",
     ...SWATCH.terracotta,
-    vibeTags: ["Cashmere Wood", "Warm Spice", "Sultry"],
+    vibeTags: ["Creamy Wood", "Warm Spice", "Soft"],
     description:
-      "Hypnotic creamy sandalwood infused with warm spice, night jasmine, and velvety suede elegance.",
+      "Creamy sandalwood infused with warm cardamom spice, jasmine, and brushed suede.",
     displayNotes: {
       top: ["Cinnamon", "Cardamom", "Fenugreek"],
       heart: ["Ylang-Ylang", "Jasmine", "Rose"],
@@ -596,9 +596,9 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Neroli Portofino",
     primaryFamily: "Citrus",
     ...SWATCH.yuzu,
-    vibeTags: ["Riviera", "Sparkling", "Sunlit"],
+    vibeTags: ["Citrus", "Neroli", "Fresh"],
     description:
-      "Crisp Mediterranean citrus rind, luminous Tunisian neroli, and white blossoms over cool amber.",
+      "Zesty citrus peel, bright neroli blossom, and clean white florals over light amber.",
     displayNotes: {
       top: ["Bergamot", "Mandarin", "Lemon"],
       heart: ["Orange Blossom", "Neroli", "Jasmine"],
@@ -616,9 +616,9 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Tobacco Vanille",
     primaryFamily: "Gourmand",
     ...SWATCH.ochre,
-    vibeTags: ["Club Lounge", "Rich Spice", "Velvet"],
+    vibeTags: ["Rich Spice", "Vanilla", "Warm"],
     description:
-      "Roasted spices and dry woody tea leaves settling into lush tonka bean and dark smoked vanilla.",
+      "Warm dry spices and roasted tea wood settling into tonka bean and dark vanilla.",
     displayNotes: {
       top: ["Tobacco Leaf", "Spicy Notes"],
       heart: ["Tonka Bean", "Tobacco Blossom", "Vanilla"],
@@ -638,9 +638,9 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Sycomore",
     primaryFamily: "Woody",
     ...SWATCH.sage,
-    vibeTags: ["Autumn Forest", "Smoked Root", "Aristocratic"],
+    vibeTags: ["Smoky Vetiver", "Cypress", "Dry"],
     description:
-      "An architectural masterpiece of Haitian vetiver, juniper chill, Japanese cypress, and quiet forest moss.",
+      "Dry smoky vetiver paired with crisp juniper, cypress wood, and forest oakmoss.",
     displayNotes: {
       top: ["Juniper", "Pink Pepper", "Aldehydes"],
       heart: ["Cypress", "Violet"],
@@ -658,9 +658,9 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Coromandel",
     primaryFamily: "Amber",
     ...SWATCH.ochre,
-    vibeTags: ["Lacquered Wood", "Opulent", "Resinous"],
+    vibeTags: ["Resinous", "Warm Wood", "Iris"],
     description:
-      "Silky golden amber draped over temple incense, Florentine iris, and dry polished woods.",
+      "Warm amber resin layered over dry incense, powdery iris root, and smooth sandalwood.",
     displayNotes: {
       top: ["Bitter Orange", "Neroli"],
       heart: ["Iris", "Rose", "Patchouli"],
@@ -678,9 +678,9 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Bleu de Chanel",
     primaryFamily: "Citrus",
     ...SWATCH.mist,
-    vibeTags: ["Architectural", "Fresh Wood", "Tailored"],
+    vibeTags: ["Fresh Wood", "Clean", "Citrus"],
     description:
-      "Brisk bergamot and pink pepper gliding cleanly into cool incense, atlas cedarwood, and velvety sandalwood.",
+      "Crisp bergamot and pink pepper moving into dry incense, cedarwood, and smooth sandalwood.",
     displayNotes: {
       top: ["Grapefruit", "Lemon", "Pink Pepper"],
       heart: ["Ginger", "Nutmeg", "Jasmine"],
@@ -700,12 +700,12 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Gris Dior",
     primaryFamily: "Floral",
     ...SWATCH.rose,
-    vibeTags: ["Chypre", "Cool Rose", "Editorial"],
+    vibeTags: ["Chypre", "Cool Rose", "Mossy"],
     description:
-      "Tailored Parisian elegance—crisp bergamot, powdery rose and iris, anchored in dark oakmoss and sandalwood.",
+      "Crisp bergamot over cool rose petals and iris, grounded in earthy oakmoss and sandalwood.",
     displayNotes: {
       top: ["Bergamot"],
-      heart: ["Turkish Rose", "Jasmine"],
+      heart: ["Rose", "Jasmine"],
       base: ["Oakmoss", "Patchouli", "Sandalwood"],
     },
     mappedNoteIds: {
@@ -720,9 +720,9 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Bois d'Argent",
     primaryFamily: "Musk",
     ...SWATCH.sand,
-    vibeTags: ["Powdery Iris", "Quiet Luxury", "Incense"],
+    vibeTags: ["Powdery Iris", "Incense", "Soft Suede"],
     description:
-      "Three-year aged iris butter enveloped in silvery frankincense, soft suede warmth, and golden amber.",
+      "Powdery iris root wrapped in light frankincense smoke, pale suede, and warm amber.",
     displayNotes: {
       top: ["Cypress", "Juniper Berries", "Iris"],
       heart: ["Myrrh", "Patchouli"],
@@ -740,9 +740,9 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Ambre Nuit",
     primaryFamily: "Amber",
     ...SWATCH.terracotta,
-    vibeTags: ["Chiaroscuro", "Amber Rose", "Velvet"],
+    vibeTags: ["Amber Rose", "Spiced", "Evening"],
     description:
-      "A nocturnal contrast of bright citrus and pink pepper melting into velvety damask rose and ambergris warmth.",
+      "Bright bergamot and pink pepper balanced against soft Damask rose and warm ambergris.",
     displayNotes: {
       top: ["Bergamot", "Grapefruit"],
       heart: ["Damask Rose", "Pink Pepper"],
@@ -762,13 +762,13 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Tuxedo",
     primaryFamily: "Spicy",
     ...SWATCH.cedar,
-    vibeTags: ["Sharp Tailored", "Evening", "Amber Spice"],
+    vibeTags: ["Amber Spice", "Evening", "Dry"],
     description:
-      "Satin lapels evoked through sparkling pepper, rose-tinted iris, warm amber, and dry smoked vanilla.",
+      "Sparkling pepper and dry herbs warming into subtle rose, ambroxan, and dark vanilla.",
     displayNotes: {
       top: ["Violet Leaf", "Bergamot", "Coriander"],
       heart: ["Rose", "Black Pepper", "Lily of the Valley"],
-      base: ["Ambergris", "Patchouli", "Bourbon Vanilla"],
+      base: ["Ambergris", "Patchouli", "Vanilla"],
     },
     mappedNoteIds: {
       top: ["top-bergamot", "top-pink-pepper"],
@@ -782,13 +782,13 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Libre Eau de Parfum",
     primaryFamily: "Floral",
     ...SWATCH.ochre,
-    vibeTags: ["Crisp Floral", "Warm Dry-Down", "Confident"],
+    vibeTags: ["Bright Floral", "Warm Vanilla", "Crisp"],
     description:
-      "Tunisian neroli and aromatic sage balanced gracefully against luminous jasmine and smooth tonka-vanilla.",
+      "Orange blossom and aromatic herbs resting over jasmine and smooth vanilla-cedar.",
     displayNotes: {
       top: ["Lavender", "Mandarin", "Petitgrain"],
       heart: ["Orange Blossom", "Jasmine"],
-      base: ["Madagascar Vanilla", "Cedar", "Musk"],
+      base: ["Vanilla", "Cedar", "Musk"],
     },
     mappedNoteIds: {
       top: ["top-neroli", "top-bergamot"],
@@ -802,13 +802,13 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Babycat",
     primaryFamily: "Gourmand",
     ...SWATCH.terracotta,
-    vibeTags: ["Suede Vanilla", "Smoky", "Modern"],
+    vibeTags: ["Suede Vanilla", "Smoky", "Spiced"],
     description:
-      "Crystalline pink pepper and saffron incense unfurling into supple blond suede and unsweetened dark vanilla.",
+      "Dry pink pepper and saffron incense melting into soft suede and unsweetened dark vanilla.",
     displayNotes: {
       top: ["Pink Pepper", "Black Pepper", "Elemi"],
       heart: ["Olibanum", "Saffron"],
-      base: ["Bourbon Vanilla", "Suede", "Cedarwood"],
+      base: ["Vanilla", "Suede", "Cedarwood"],
     },
     mappedNoteIds: {
       top: ["top-pink-pepper", "top-saffron"],
@@ -824,9 +824,9 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "You",
     primaryFamily: "Musk",
     ...SWATCH.rose,
-    vibeTags: ["Skin Enhancer", "Intimate", "Soft Pepper"],
+    vibeTags: ["Skin Scent", "Intimate", "Soft Pepper"],
     description:
-      "A familiar, weightless skin veil built from sparkling pink pepper, powdery iris root, ambrette, and ambroxan.",
+      "Close-wearing skin musk lifted with pink pepper, powdery iris root, ambrette, and ambroxan.",
     displayNotes: {
       top: ["Pink Pepper"],
       heart: ["Iris", "Ambrette Seeds"],
@@ -844,9 +844,9 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "You Doux",
     primaryFamily: "Woody",
     ...SWATCH.sand,
-    vibeTags: ["Calm Wood", "Soft Incense", "Cozy"],
+    vibeTags: ["Soft Wood", "Incense", "Cozy"],
     description:
-      "Quiet meditative softness combining white tea serenity, temple incense smoke, creamy sandalwood, and skin musk.",
+      "Gentle woody skin scent pairing white tea and soft incense with creamy sandalwood.",
     displayNotes: {
       top: ["Sweet Violet"],
       heart: ["Palo Santo", "Frankincense", "Myrrh"],
@@ -866,9 +866,9 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Lazy Sunday Morning",
     primaryFamily: "Musk",
     ...SWATCH.mist,
-    vibeTags: ["Fresh Sheets", "Soft Floral", "Morning"],
+    vibeTags: ["Fresh Sheets", "Soft Floral", "Clean"],
     description:
-      "Cool linen sheets in soft Florence sunlight—white tea clarity, dewy rose, powdery iris, and clean skin musk.",
+      "Clean cotton linen with white tea, soft rose, powdery iris, and sheer skin musk.",
     displayNotes: {
       top: ["Aldehydes", "Lily of the Valley", "Pear"],
       heart: ["Rose", "Iris", "Orange Blossom"],
@@ -886,9 +886,9 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "By the Fireplace",
     primaryFamily: "Gourmand",
     ...SWATCH.terracotta,
-    vibeTags: ["Embers", "Roasted", "Winter"],
+    vibeTags: ["Smoky", "Roasted", "Cozy"],
     description:
-      "Crackling roasted wood and spiced warmth balanced with roasted hojicha bark, smoked vanilla, and tonka.",
+      "Toasted wood embers and roasted warmth softened with smoked vanilla and tonka bean.",
     displayNotes: {
       top: ["Cloves", "Pink Pepper", "Orange Blossom"],
       heart: ["Chestnut", "Guaiac Wood", "Juniper"],
@@ -906,9 +906,9 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Matcha Meditation",
     primaryFamily: "Green",
     ...SWATCH.sage,
-    vibeTags: ["Zen Tea", "Luminous", "Tranquil"],
+    vibeTags: ["Matcha", "Bright Tea", "Calm"],
     description:
-      "A sunlit Kyoto afternoon ritual—ceremonial matcha whisked over Calabrian bergamot, jasmine, and soft oakmoss.",
+      "Soft green matcha tea paired with bright bergamot, white jasmine, and subtle moss.",
     displayNotes: {
       top: ["Green Tea", "Bergamot", "Mandarin"],
       heart: ["Matcha Tea", "Jasmine", "Orange Blossom"],
@@ -928,9 +928,9 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Silver Mountain Water",
     primaryFamily: "Citrus",
     ...SWATCH.mist,
-    vibeTags: ["Alpine Air", "Tea", "Crisp"],
+    vibeTags: ["Crisp", "Tea", "Fresh"],
     description:
-      "Glacial mountain streams translated through crisp bergamot, steamed green tea, sandalwood, and clean musk.",
+      "Cold citrus and steamed green tea drying down into clean skin musk and soft sandalwood.",
     displayNotes: {
       top: ["Bergamot", "Mandarin"],
       heart: ["Green Tea", "Blackcurrant"],
@@ -948,9 +948,9 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Green Irish Tweed",
     primaryFamily: "Green",
     ...SWATCH.sage,
-    vibeTags: ["Countryside", "Crisp", "Classic"],
+    vibeTags: ["Green", "Crisp", "Classic"],
     description:
-      "Tailored green elegance—brisk mountain herbs, Florentine orris root, ambergris minerality, and Mysore sandalwood.",
+      "Fresh crushed herbs and powdery iris root over mineral ambroxan and smooth sandalwood.",
     displayNotes: {
       top: ["Lemon Verbena", "Peppermint"],
       heart: ["Violet Leaf"],
@@ -970,12 +970,12 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Halfeti",
     primaryFamily: "Spicy",
     ...SWATCH.ochre,
-    vibeTags: ["Dark Rose", "Opulent Spice", "Suede"],
+    vibeTags: ["Dark Rose", "Spiced", "Suede"],
     description:
-      "An opulent velvet tapestry of saffron, cardamom, nocturnal Damask rose, suede, and warm golden amber.",
+      "Warm saffron and green cardamom over Damask rose, soft suede, and rich amber.",
     displayNotes: {
       top: ["Bergamot", "Cypress", "Saffron", "Cardamom"],
-      heart: ["Bulgarian Rose", "Jasmine", "Nutmeg"],
+      heart: ["Rose", "Jasmine", "Nutmeg"],
       base: ["Oud", "Leather", "Sandalwood", "Amber"],
     },
     mappedNoteIds: {
@@ -992,7 +992,7 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     ...SWATCH.sand,
     vibeTags: ["Brisk Gin", "Aromatic", "Dry"],
     description:
-      "Chilled London dry gin lifted by crushed juniper berries, green cardamom, soft suede, and cool vetiver.",
+      "Crisp juniper berry and cardamom spice with dry suede and earthy vetiver.",
     displayNotes: {
       top: ["Juniper Berry", "Angelica", "Orange Brandy"],
       heart: ["Black Pepper", "Cardamom", "Leather"],
@@ -1012,9 +1012,9 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Angels' Share",
     primaryFamily: "Gourmand",
     ...SWATCH.ochre,
-    vibeTags: ["Oak Barrel", "Warm Spice", "Luxe"],
+    vibeTags: ["Warm Spice", "Oak", "Rich"],
     description:
-      "Warm cognac oak softened by dry spices, toasted tonka bean, creamy sandalwood, and dark vanilla.",
+      "Warm toasted wood and dry spice over roasted tonka bean, sandalwood, and dark vanilla.",
     displayNotes: {
       top: ["Cognac"],
       heart: ["Cinnamon", "Tonka Bean", "Oak"],
@@ -1032,9 +1032,9 @@ export const MOCK_REFERENCE_FRAGRANCES: ReferenceFragrance[] = [
     name: "Rolling in Love",
     primaryFamily: "Musk",
     ...SWATCH.rose,
-    vibeTags: ["Intimate", "Almond Milk", "Velvet"],
+    vibeTags: ["Intimate", "Soft Musk", "Creamy"],
     description:
-      "A sensual skin-hugging cloud of botanical ambrette, powdery iris root, white magnolia, and roasted tonka.",
+      "Soft botanical ambrette, powdery iris root, white magnolia, and warm roasted tonka.",
     displayNotes: {
       top: ["Almond Milk", "Ambrette"],
       heart: ["Iris", "Freesia"],

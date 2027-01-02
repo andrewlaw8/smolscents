@@ -125,7 +125,7 @@ export function CollectionGrid({ products }: CollectionGridProps) {
         </div>
       ) : (
         <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredProducts.map((product, index) => (
+          {filteredProducts.map((product) => (
             <article
               key={product.id}
               className="group flex flex-col rounded-[2px] border border-travertine bg-washi transition-colors duration-300 ease-out hover:border-champagne/80"
@@ -145,7 +145,6 @@ export function CollectionGrid({ products }: CollectionGridProps) {
                     volumeMl={product.volumeMl}
                     customName={product.name}
                     dedicationLine={product.subtitle}
-                    formulaCode={`ED-0${index + 1}`}
                     size="md"
                   />
                 </div>

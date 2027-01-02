@@ -3,14 +3,11 @@
 import React from "react";
 import { Check, RotateCcw, X } from "lucide-react";
 import { BRAND } from "@/config/brand";
-import {
-  computeScentProfile,
-  generateFormulaCode,
-  TIER_META,
-} from "@/lib/fragrance-utils";
+import { TIER_META } from "@/lib/fragrance-utils";
 import { evaluateAccordBalance } from "@/lib/fragrance/balance";
 import type { BottleOption, Note, NoteTier } from "@/types/fragrance";
 import { BottlePreviewSvg } from "./BottlePreviewSvg";
+import { ScentProfileBar } from "./ScentProfileBar";
 
 interface AccordSummaryContentProps {
   bottle: BottleOption;
@@ -36,8 +33,6 @@ export function AccordSummaryContent({
   onResetBlend,
 }: AccordSummaryContentProps) {
   const allSelectedNotes = [...topNotes, ...heartNotes, ...baseNotes];
-  const profile = computeScentProfile(allSelectedNotes);
-  const formulaCode = generateFormulaCode(allSelectedNotes.map((n) => n.id));
   const balanceHint = evaluateAccordBalance(topNotes, heartNotes, baseNotes);
 
   const tiers: { tier: NoteTier; items: Note[] }[] = [
@@ -51,7 +46,7 @@ export function AccordSummaryContent({
       {/* Live SVG Bottle Preview Plinth */}
       <div className="relative flex flex-col items-center rounded-[2px] border border-travertine bg-linen/55 px-4 pb-5 pt-6">
         <div className="flex w-full items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-stone">
-          <span>{formulaCode}</span>
+          <span>{bottle.name}</span>
           <span>
             {bottle.volumeMl}ML · {BRAND.concentrationLabel}
           </span>
@@ -63,17 +58,12 @@ export function AccordSummaryContent({
             volumeMl={bottle.volumeMl}
             customName={customName}
             dedicationLine={dedicationLine}
-            formulaCode={formulaCode}
             size="lg"
           />
         </div>
 
-        <p className="text-center font-mono text-[11px] uppercase tracking-[0.14em] text-stone">
-          {bottle.name}
-        </p>
-
         {inspiredByLabel && (
-          <p className="mt-1.5 text-center text-[11px] italic text-stone">
+          <p className="mt-1 text-center text-[11px] italic text-stone">
             Remixed from {inspiredByLabel}
           </p>
         )}
@@ -160,57 +150,7 @@ export function AccordSummaryContent({
       )}
 
       {/* Scent Profile Breakdown */}
-      <div>
-        <div className="flex items-baseline justify-between">
-          <h3 className="atelier-label text-sumi">Scent Profile</h3>
-          <span className="font-mono text-[11px] text-stone">
-            {allSelectedNotes.length}{" "}
-            {allSelectedNotes.length === 1 ? "Note" : "Notes"}
-          </span>
-        </div>
-
-        {profile.length === 0 ? (
-          <div className="mt-3">
-            <div className="h-2 w-full rounded-[2px] bg-linen" />
-            <p className="mt-2 text-xs text-stone">
-              Select notes to reveal your olfactory family balance.
-            </p>
-          </div>
-        ) : (
-          <div className="mt-3">
-            <div className="flex h-2 w-full overflow-hidden rounded-[2px] bg-linen">
-              {profile.map((segment) => (
-                <div
-                  key={segment.family}
-                  style={{
-                    width: `${segment.percentage}%`,
-                    backgroundColor: segment.color,
-                  }}
-                  className="transition-all duration-300 ease-out"
-                  title={`${segment.family}: ${segment.percentage}%`}
-                />
-              ))}
-            </div>
-
-            <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-              {profile.map((segment) => (
-                <span
-                  key={segment.family}
-                  className="inline-flex items-center gap-1.5 font-mono text-[11px] text-stone"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="h-2 w-2 rounded-[1px]"
-                    style={{ backgroundColor: segment.color }}
-                  />
-                  <span className="text-sumi">{segment.family}</span>
-                  <span>{segment.percentage}%</span>
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
+      <ScentProfileBar selectedNotes={allSelectedNotes} variant="panel" />
     </div>
   );
 }

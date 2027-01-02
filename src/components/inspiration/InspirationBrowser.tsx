@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowUpRight, ChevronDown, Search, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Search, X } from "lucide-react";
 import { useAtelier } from "@/context/AtelierContext";
 import { ALL_SCENT_FAMILIES, computeScentProfile } from "@/lib/fragrance-utils";
 import type {
@@ -278,7 +278,7 @@ export function InspirationBrowser({
                     </h3>
 
                     <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-stone/85">
-                      {ref.primaryFamily} · {ref.swatchName}
+                      {ref.primaryFamily}
                     </p>
 
                     <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-stone">
@@ -369,7 +369,7 @@ export function InspirationBrowser({
                     {/* Compact Atelier Mapping Preview */}
                     <p className="mt-3 border-l-2 border-champagne/60 pl-2.5 text-[11px] leading-snug text-stone">
                       <span className="font-mono text-[10px] uppercase tracking-wider text-sumi">
-                        Atelier Canvas:{" "}
+                        Atelier Starting Notes:{" "}
                       </span>
                       {allMappedNotes.map((n) => n.name).join(" · ")}
                     </p>
@@ -380,12 +380,8 @@ export function InspirationBrowser({
                       onClick={() => handleRemix(ref)}
                       className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[2px] bg-sumi px-5 py-2.5 text-xs uppercase tracking-[0.18em] text-washi transition-colors duration-300 ease-out hover:bg-sumi/90"
                     >
-                      <Sparkles
-                        className="h-3.5 w-3.5 text-champagne"
-                        strokeWidth={1.5}
-                      />
                       <span>Remix This Accord</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.25} />
+                      <ArrowUpRight className="h-3.5 w-3.5 text-champagne" strokeWidth={1.25} />
                     </button>
                   </div>
                 )}

@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowUpRight, RefreshCw, Search, Sparkles } from "lucide-react";
+import { ArrowUpRight, RefreshCw, Search } from "lucide-react";
 import { BRAND } from "@/config/brand";
 import { useAtelier } from "@/context/AtelierContext";
 import { computeScentProfile, formatPrice } from "@/lib/fragrance-utils";
@@ -126,7 +126,7 @@ export function VaultLookup({ formulas, notes, bottles }: VaultLookupProps) {
               type="text"
               value={codeInput}
               onChange={(e) => setCodeInput(e.target.value)}
-              placeholder="Enter Formula ID (e.g. ATELIER-0482 or KYOTO-01)"
+              placeholder="Enter Formula ID (e.g. ATELIER-0482 or ATELIER-0104)"
               className="min-h-[48px] w-full rounded-[2px] border border-travertine bg-washi py-2.5 pl-10 pr-4 font-mono text-[16px] uppercase tracking-[0.12em] text-sumi placeholder:normal-case placeholder:font-sans placeholder:tracking-normal placeholder:text-stone/70 transition-colors duration-300 focus:border-champagne focus:outline-none sm:text-sm"
             />
           </div>
@@ -306,9 +306,8 @@ export function VaultLookup({ formulas, notes, bottles }: VaultLookupProps) {
                 onClick={handleTweakInAtelier}
                 className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[2px] border border-champagne bg-washi px-5 text-xs uppercase tracking-[0.18em] text-sumi transition-colors duration-300 ease-out hover:bg-[#C5A059]/[0.10]"
               >
-                <Sparkles className="h-3.5 w-3.5 text-champagne" strokeWidth={1.25} />
                 <span>Tweak in Atelier</span>
-                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.25} />
+                <ArrowUpRight className="h-3.5 w-3.5 text-champagne" strokeWidth={1.25} />
               </button>
             </div>
             <p className="mt-2.5 text-[11px] text-stone">

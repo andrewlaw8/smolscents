@@ -162,7 +162,7 @@ export function Navbar() {
 
             <div className="shrink-0 border-t border-travertine bg-linen/60 px-6 py-5">
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-stone">
-                {BRAND.originLine}
+                {`${BRAND.eauDeParfumLabel} · ${BRAND.concentrationLabel}`}
               </p>
               <p className="mt-1 text-xs text-stone">{BRAND.tagline}</p>
             </div>

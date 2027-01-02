@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { BRAND } from "@/config/brand";
 import {
   getBottleOptions,
   getNotes,
@@ -12,7 +11,7 @@ import { VaultLookup } from "@/components/vault/VaultLookup";
 export const metadata: Metadata = {
   title: "Digital Formula Vault",
   description:
-    "Retrieve your archived bespoke formula by Formula ID for 1-click bottle refills at 15% off or tweak it inside The Atelier.",
+    "Look up your saved formula by Formula ID to reorder a bottle refill at 15% off or adjust your blend in The Atelier.",
 };
 
 export default async function VaultPage() {
@@ -26,17 +25,13 @@ export default async function VaultPage() {
     <div className="mx-auto max-w-[1440px] px-4 pb-20 pt-8 sm:px-6 lg:px-10 lg:pt-12">
       <div className="flex flex-col justify-between gap-6 border-b border-travertine pb-8 md:flex-row md:items-end">
         <div className="max-w-2xl">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-champagne">
-            Formula Ledger · {BRAND.name}
-          </p>
-          <h1 className="mt-2 font-serif text-4xl font-light tracking-tight text-sumi sm:text-5xl">
+          <h1 className="font-serif text-4xl font-light tracking-tight text-sumi sm:text-5xl">
             <em className="italic">Digital Formula</em> VAULT
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-stone">
-            Every custom blend—online or poured at our pop-up studio—is
-            permanently archived under its Formula ID. Enter your code below to
-            reorder a bottle refill with 15% privilege savings or open your
-            composition back inside The Atelier.
+            Every custom blend—ordered online or poured in person—is saved
+            under its Formula ID. Enter your code below to reorder a refill at
+            15% off or reopen your formula in The Atelier.
           </p>
         </div>
 

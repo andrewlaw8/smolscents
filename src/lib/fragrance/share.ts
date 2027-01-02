@@ -10,7 +10,7 @@ import type {
  * URL Serialization for Shareable Formulas & QR Code Refills
  *
  * Format:
- *   /?t=yuzu,white-tea&h=hinoki&b=sandalwood&v=apothecary-50&n=KYOTO%20RAIN&s=DEC%202026
+ *   /?t=yuzu,white-tea&h=hinoki&b=sandalwood&v=apothecary-50&n=CEDAR%20RAIN&s=DEC%202026
  *
  * TODO(supabase): For short, permanent bottle-engraved QR links, add a
  * dynamic route `/vault/[code]` that fetches the archived record via:

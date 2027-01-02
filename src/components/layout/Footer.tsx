@@ -15,12 +15,12 @@ export function Footer() {
               {BRAND.description}
             </p>
             <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.16em] text-stone">
-              {`${BRAND.originLine} · ${BRAND.concentrationLabel}`}
+              {`${BRAND.eauDeParfumLabel} · ${BRAND.concentrationLabel}`}
             </p>
           </div>
 
           <div className="md:col-span-3">
-            <p className="atelier-label text-stone">Atelier</p>
+            <p className="atelier-label text-stone">Navigation</p>
             <ul className="mt-4 space-y-2.5">
               {BRAND.navLinks.map((link) => (
                 <li key={link.href}>
@@ -36,11 +36,11 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-4">
-            <p className="atelier-label text-stone">Compounding Standard</p>
+            <p className="atelier-label text-stone">Made to Order</p>
             <p className="mt-4 text-sm leading-relaxed text-stone">
-              Each bespoke flacon is blended to order at 20% Eau de Parfum
-              concentration, macerated in cool darkness, and finished with a
-              hand-printed washi apothecary label.
+              Each custom bottle is blended to order at 20% Eau de Parfum
+              concentration, reviewed by our perfumer for balance, and finished
+              with your chosen label.
             </p>
           </div>
         </div>

@@ -10,21 +10,19 @@ export const MOCK_NOTES: Note[] = [
     name: "Yuzu",
     tier: "top",
     family: "Citrus",
-    description:
-      "Crisp, aromatic Japanese citrus rind with a luminous, slightly tart vitality.",
+    description: "Tart, aromatic citrus peel with a crisp, dry finish.",
     intensity: 4,
-    origin: "Kochi, Japan",
+    origin: "Citrus Peel",
   },
   {
     id: "top-bergamot",
     slug: "bergamot",
-    name: "Calabrian Bergamot",
+    name: "Bergamot",
     tier: "top",
     family: "Citrus",
-    description:
-      "Sun-warmed Italian citrus peel balancing bright zest with delicate floral bitterness.",
+    description: "Bright, lightly bitter citrus zest with soft floral edges.",
     intensity: 3,
-    origin: "Calabria, Italy",
+    origin: "Citrus Peel",
   },
   {
     id: "top-white-tea",
@@ -32,10 +30,9 @@ export const MOCK_NOTES: Note[] = [
     name: "White Tea",
     tier: "top",
     family: "Green",
-    description:
-      "Steamed silver needle buds unfolding with whisper-soft linen airiness and serene poise.",
+    description: "Delicate steamed tea buds with clean, airy freshness.",
     intensity: 2,
-    origin: "Fujian, China",
+    origin: "Tea Leaf",
   },
   {
     id: "top-fig-leaf",
@@ -43,10 +40,9 @@ export const MOCK_NOTES: Note[] = [
     name: "Fig Leaf",
     tier: "top",
     family: "Green",
-    description:
-      "Snapped Mediterranean foliage releasing cool, milky sap and sun-dappled shade.",
+    description: "Snapped green foliage with cool sap and subtle creaminess.",
     intensity: 4,
-    origin: "Peloponnese, Greece",
+    origin: "Leaf Extract",
   },
   {
     id: "top-juniper-berry",
@@ -54,10 +50,9 @@ export const MOCK_NOTES: Note[] = [
     name: "Juniper Berry",
     tier: "top",
     family: "Green",
-    description:
-      "Brisk, pine-kissed mountain berries reminiscent of chilled gin and winter air.",
+    description: "Cool, pine-like berries with a crisp, gin-inspired bite.",
     intensity: 3,
-    origin: "Tuscany, Italy",
+    origin: "Berry Oil",
   },
   {
     id: "top-sea-salt",
@@ -65,10 +60,9 @@ export const MOCK_NOTES: Note[] = [
     name: "Sea Salt",
     tier: "top",
     family: "Green",
-    description:
-      "Saline coastal mist over wet granite—clean, mineral, and windswept without sweetness.",
+    description: "Clean, mineral coastal air without added sweetness.",
     intensity: 2,
-    origin: "Brittany, France",
+    origin: "Mineral Accord",
   },
   {
     id: "top-pink-pepper",
@@ -76,10 +70,9 @@ export const MOCK_NOTES: Note[] = [
     name: "Pink Pepper",
     tier: "top",
     family: "Spicy",
-    description:
-      "Effervescent rosy spice that lifts an opening with dry, crystalline warmth.",
+    description: "Dry, lightly rosy spice that adds lift to an opening.",
     intensity: 3,
-    origin: "Réunion Island",
+    origin: "Spice Oil",
   },
   {
     id: "top-cardamom",
@@ -87,10 +80,9 @@ export const MOCK_NOTES: Note[] = [
     name: "Green Cardamom",
     tier: "top",
     family: "Spicy",
-    description:
-      "Cool, resinous crushed pods offering an aristocratic aromatic chill.",
+    description: "Cool, aromatic crushed spice pods with subtle resinous warmth.",
     intensity: 4,
-    origin: "Alta Verapaz, Guatemala",
+    origin: "Seed Pod",
   },
   {
     id: "top-saffron",
@@ -98,10 +90,9 @@ export const MOCK_NOTES: Note[] = [
     name: "Saffron",
     tier: "top",
     family: "Spicy",
-    description:
-      "Luminous red stigma threads with a mineral, suede-like golden radiance.",
+    description: "Warm, dry spice with a subtle mineral and suede quality.",
     intensity: 5,
-    origin: "Khorasan, Iran",
+    origin: "Spice Thread",
   },
   {
     id: "top-neroli",
@@ -109,10 +100,9 @@ export const MOCK_NOTES: Note[] = [
     name: "Neroli",
     tier: "top",
     family: "Floral",
-    description:
-      "Steam-distilled bitter orange blossom with honeyed transparency and green stem clarity.",
+    description: "Bitter orange blossom with green stem clarity and light honey.",
     intensity: 3,
-    origin: "Nabeul, Tunisia",
+    origin: "Blossom Oil",
   },
 
   // =========================================================================
@@ -124,10 +114,9 @@ export const MOCK_NOTES: Note[] = [
     name: "Hinoki Cypress",
     tier: "heart",
     family: "Woody",
-    description:
-      "Sacred temple timber evoking warm cedar baths, damp moss, and quiet contemplation.",
+    description: "Clean, aromatic cypress timber with soft resin and damp wood.",
     intensity: 4,
-    origin: "Kiso Valley, Japan",
+    origin: "Cypress Wood",
   },
   {
     id: "heart-hojicha",
@@ -135,10 +124,9 @@ export const MOCK_NOTES: Note[] = [
     name: "Hojicha",
     tier: "heart",
     family: "Woody",
-    description:
-      "Slow-roasted Uji tea leaves revealing toasted rice warmth, dry bark, and calm embers.",
+    description: "Roasted green tea leaves with toasted grain and warm wood.",
     intensity: 3,
-    origin: "Uji, Kyoto",
+    origin: "Roasted Tea",
   },
   {
     id: "heart-matcha",
@@ -146,10 +134,9 @@ export const MOCK_NOTES: Note[] = [
     name: "Matcha",
     tier: "heart",
     family: "Green",
-    description:
-      "Shade-grown ceremonial green tea powder—creamy, umami-tinted, and quietly restorative.",
+    description: "Soft, powdered green tea with subtle creaminess and dry earth.",
     intensity: 3,
-    origin: "Nishio, Japan",
+    origin: "Green Tea",
   },
   {
     id: "heart-clary-sage",
@@ -157,10 +144,9 @@ export const MOCK_NOTES: Note[] = [
     name: "Clary Sage",
     tier: "heart",
     family: "Green",
-    description:
-      "Silvery herbaceous leaves carrying dry tea-like warmth and understated calm.",
+    description: "Dry, herbaceous leaves with soft tea-like warmth.",
     intensity: 3,
-    origin: "Provence, France",
+    origin: "Herb Oil",
   },
   {
     id: "heart-orris-root",
@@ -168,10 +154,9 @@ export const MOCK_NOTES: Note[] = [
     name: "Orris Root",
     tier: "heart",
     family: "Floral",
-    description:
-      "Three-year aged iris rhizome yielding cool suede powder and aristocratic restraint.",
+    description: "Aged iris root with a cool, powdery suede texture.",
     intensity: 4,
-    origin: "Florence, Italy",
+    origin: "Iris Rhizome",
   },
   {
     id: "heart-jasmine",
@@ -179,10 +164,9 @@ export const MOCK_NOTES: Note[] = [
     name: "Jasmine Sambac",
     tier: "heart",
     family: "Floral",
-    description:
-      "Night-harvested white petals steeped in luminous nectar and green tea facets.",
+    description: "White floral petals with subtle green tea and soft nectar.",
     intensity: 4,
-    origin: "Tamil Nadu, India",
+    origin: "White Floral",
   },
   {
     id: "heart-damask-rose",
@@ -190,10 +174,9 @@ export const MOCK_NOTES: Note[] = [
     name: "Damask Rose",
     tier: "heart",
     family: "Floral",
-    description:
-      "Cool dawn-picked petals stripped of syrup—dewy stem, soft spice, and papery poise.",
+    description: "Fresh, unsweetened rose petals with green stem and light spice.",
     intensity: 4,
-    origin: "Isparta, Turkey",
+    origin: "Rose Petal",
   },
   {
     id: "heart-magnolia",
@@ -201,10 +184,9 @@ export const MOCK_NOTES: Note[] = [
     name: "White Magnolia",
     tier: "heart",
     family: "Floral",
-    description:
-      "Porcelain petals with a creamy, lemon-tinted delicacy that floats close to skin.",
+    description: "Sheer, lightly creamy petals with a clean citrus nuance.",
     intensity: 3,
-    origin: "Yunnan, China",
+    origin: "White Floral",
   },
   {
     id: "heart-ambrette",
@@ -212,10 +194,9 @@ export const MOCK_NOTES: Note[] = [
     name: "Ambrette Seed",
     tier: "heart",
     family: "Musk",
-    description:
-      "Botanical musk pressed from hibiscus seeds—intimate, pear-tinged, and softly radiant.",
+    description: "Soft plant musk with a faint pear-like warmth close to skin.",
     intensity: 3,
-    origin: "Guayas, Ecuador",
+    origin: "Botanical Musk",
   },
   {
     id: "heart-incense",
@@ -223,10 +204,9 @@ export const MOCK_NOTES: Note[] = [
     name: "Kyara Incense",
     tier: "heart",
     family: "Amber",
-    description:
-      "Meditative ribbon of temple frankincense and resinous smoke suspended in stillness.",
+    description: "Dry, resinous smoke with clean frankincense and wood ash.",
     intensity: 5,
-    origin: "Dhofar, Oman",
+    origin: "Resin",
   },
 
   // =========================================================================
@@ -238,10 +218,9 @@ export const MOCK_NOTES: Note[] = [
     name: "Sandalwood",
     tier: "base",
     family: "Woody",
-    description:
-      "Creamy, meditative heartwood prized for its silky warmth and lingering serenity.",
+    description: "Smooth, creamy heartwood that rounds out a dry-down.",
     intensity: 4,
-    origin: "Kununurra, Australia",
+    origin: "Heartwood",
   },
   {
     id: "base-vetiver",
@@ -249,21 +228,19 @@ export const MOCK_NOTES: Note[] = [
     name: "Vetiver",
     tier: "base",
     family: "Woody",
-    description:
-      "Earthy, root-bound grass with crisp smoked timber and damp stone elegance.",
+    description: "Earthy, dry root grass with subtle smoke and cool soil.",
     intensity: 4,
-    origin: "Les Cayes, Haiti",
+    origin: "Root Oil",
   },
   {
     id: "base-cedarwood",
     slug: "cedarwood",
-    name: "Atlas Cedarwood",
+    name: "Cedarwood",
     tier: "base",
     family: "Woody",
-    description:
-      "Architectural dry shavings of mountain cedar lending clean, tailored structure.",
+    description: "Dry, crisp wood shavings that give clean structure to a base.",
     intensity: 3,
-    origin: "Atlas Mountains, Morocco",
+    origin: "Wood Oil",
   },
   {
     id: "base-oakmoss",
@@ -271,10 +248,9 @@ export const MOCK_NOTES: Note[] = [
     name: "Oakmoss",
     tier: "base",
     family: "Green",
-    description:
-      "Velvety forest floor lichen grounding bright openings in dark emerald stillness.",
+    description: "Damp forest moss adding earthy depth and grounding.",
     intensity: 4,
-    origin: "Balkan Highlands",
+    origin: "Moss Extract",
   },
   {
     id: "base-ambroxan",
@@ -282,10 +258,9 @@ export const MOCK_NOTES: Note[] = [
     name: "Ambroxan",
     tier: "base",
     family: "Amber",
-    description:
-      "Sculptural ambergris molecule radiating warm mineral skin, salt air, and longevity.",
+    description: "Warm mineral skin note that extends wear and adds airiness.",
     intensity: 4,
-    origin: "Grasse, France",
+    origin: "Aroma Molecule",
   },
   {
     id: "base-golden-amber",
@@ -293,10 +268,9 @@ export const MOCK_NOTES: Note[] = [
     name: "Golden Amber",
     tier: "base",
     family: "Amber",
-    description:
-      "Sun-cured rockrose resin glowing with balsamic honey, parchment, and quiet opulence.",
+    description: "Warm labdanum resin with subtle honeyed and woody richness.",
     intensity: 5,
-    origin: "Andalusia, Spain",
+    origin: "Resin Accord",
   },
   {
     id: "base-soft-suede",
@@ -304,10 +278,9 @@ export const MOCK_NOTES: Note[] = [
     name: "Soft Suede",
     tier: "base",
     family: "Musk",
-    description:
-      "Supple, chalky blond leather accord with brushed tactile warmth and tailored depth.",
+    description: "Supple, pale leather accord with brushed, dry warmth.",
     intensity: 3,
-    origin: "Florence, Italy",
+    origin: "Leather Accord",
   },
   {
     id: "base-clean-skin-musk",
@@ -315,10 +288,9 @@ export const MOCK_NOTES: Note[] = [
     name: "Clean Skin Musk",
     tier: "base",
     family: "Musk",
-    description:
-      "Second-skin veil evoking pressed cotton, warm porcelain, and weightless intimacy.",
+    description: "Sheer, cotton-clean musk that blends softly into skin.",
     intensity: 2,
-    origin: "Geneva, Switzerland",
+    origin: "Musk Accord",
   },
   {
     id: "base-tonka-bean",
@@ -326,10 +298,9 @@ export const MOCK_NOTES: Note[] = [
     name: "Tonka Bean",
     tier: "base",
     family: "Gourmand",
-    description:
-      "Toasted Venezuelan seeds revealing subtle bitter almond, hay, and velvet spice.",
+    description: "Toasted seed note with dry bitter almond, hay, and soft spice.",
     intensity: 4,
-    origin: "Caura Basin, Venezuela",
+    origin: "Bean Extract",
   },
   {
     id: "base-smoked-vanilla",
@@ -337,9 +308,8 @@ export const MOCK_NOTES: Note[] = [
     name: "Smoked Vanilla",
     tier: "base",
     family: "Gourmand",
-    description:
-      "Cured dark vanilla pod stripped of cloying sweetness—dry, woody, and softly balsamic.",
+    description: "Dry, dark vanilla bean without sugary sweetness.",
     intensity: 4,
-    origin: "Sava, Madagascar",
+    origin: "Vanilla Pod",
   },
 ];

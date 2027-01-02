@@ -3,7 +3,6 @@ import type { BottleOption, BottleShape } from "@/types/fragrance";
 export interface BottleStyleMeta {
   shape: BottleShape;
   name: string;
-  subtitle: string;
   description: string;
 }
 
@@ -11,23 +10,20 @@ export const BOTTLE_STYLES: BottleStyleMeta[] = [
   {
     shape: "apothecary",
     name: "Cylindrical Apothecary",
-    subtitle: "Weighted Round Flacon",
     description:
-      "Hand-finished cylindrical glass with gentle rounded shoulders and a matte black magnetic cap.",
+      "Round glass bottle with gentle shoulders and a matte black cap.",
   },
   {
     shape: "architectural",
     name: "Architectural Square",
-    subtitle: "Monolithic Heavy Base",
     description:
-      "Crisp ninety-degree facets in thick optical flint glass—minimalist geometry inspired by Kyoto stone.",
+      "Thick-base square glass bottle with crisp edges and a matte black cap.",
   },
   {
     shape: "slender",
     name: "Slender Column",
-    subtitle: "Tall Editorial Silhouette",
     description:
-      "An elongated fluted-inspired silhouette engineered for balanced grip and refined vanity presence.",
+      "Tall, narrow glass bottle designed for a balanced grip and clean profile.",
   },
 ];
 
@@ -39,7 +35,7 @@ export const MOCK_BOTTLE_OPTIONS: BottleOption[] = [
     shape: "apothecary",
     volumeMl: 30,
     priceCents: 11500,
-    description: "Travel-ready 30mL weighted cylindrical apothecary flacon.",
+    description: "30mL round glass apothecary bottle.",
   },
   {
     id: "bottle-apothecary-50",
@@ -47,7 +43,7 @@ export const MOCK_BOTTLE_OPTIONS: BottleOption[] = [
     shape: "apothecary",
     volumeMl: 50,
     priceCents: 16500,
-    description: "Signature 50mL weighted cylindrical apothecary flacon.",
+    description: "50mL round glass apothecary bottle.",
   },
   {
     id: "bottle-apothecary-100",
@@ -55,7 +51,7 @@ export const MOCK_BOTTLE_OPTIONS: BottleOption[] = [
     shape: "apothecary",
     volumeMl: 100,
     priceCents: 24500,
-    description: "Atelier archive 100mL cylindrical apothecary flacon.",
+    description: "100mL round glass apothecary bottle.",
   },
 
   // Architectural Square
@@ -65,7 +61,7 @@ export const MOCK_BOTTLE_OPTIONS: BottleOption[] = [
     shape: "architectural",
     volumeMl: 30,
     priceCents: 12500,
-    description: "Compact 30mL thick-walled monolithic square glass vessel.",
+    description: "30mL heavy-base square glass bottle.",
   },
   {
     id: "bottle-architectural-50",
@@ -73,7 +69,7 @@ export const MOCK_BOTTLE_OPTIONS: BottleOption[] = [
     shape: "architectural",
     volumeMl: 50,
     priceCents: 17500,
-    description: "Signature 50mL thick-walled monolithic square glass vessel.",
+    description: "50mL heavy-base square glass bottle.",
   },
   {
     id: "bottle-architectural-100",
@@ -81,7 +77,7 @@ export const MOCK_BOTTLE_OPTIONS: BottleOption[] = [
     shape: "architectural",
     volumeMl: 100,
     priceCents: 26000,
-    description: "Collector 100mL thick-walled monolithic square glass vessel.",
+    description: "100mL heavy-base square glass bottle.",
   },
 
   // Slender Column
@@ -91,7 +87,7 @@ export const MOCK_BOTTLE_OPTIONS: BottleOption[] = [
     shape: "slender",
     volumeMl: 30,
     priceCents: 12000,
-    description: "Elongated 30mL slender column vessel in pure optical glass.",
+    description: "30mL slender column glass bottle.",
   },
   {
     id: "bottle-slender-50",
@@ -99,7 +95,7 @@ export const MOCK_BOTTLE_OPTIONS: BottleOption[] = [
     shape: "slender",
     volumeMl: 50,
     priceCents: 17000,
-    description: "Signature 50mL slender column vessel in pure optical glass.",
+    description: "50mL slender column glass bottle.",
   },
   {
     id: "bottle-slender-100",
@@ -107,6 +103,6 @@ export const MOCK_BOTTLE_OPTIONS: BottleOption[] = [
     shape: "slender",
     volumeMl: 100,
     priceCents: 25500,
-    description: "Gallery-scale 100mL slender column vessel in pure optical glass.",
+    description: "100mL slender column glass bottle.",
   },
 ];

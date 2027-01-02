@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Check, Gift, Sparkles } from "lucide-react";
+import { Check, Gift, QrCode } from "lucide-react";
 import { BRAND } from "@/config/brand";
 import { useAtelier } from "@/context/AtelierContext";
 import { formatPrice } from "@/lib/fragrance-utils";
@@ -225,22 +225,21 @@ export function GiftingExperience() {
             id="gift-box-heading"
             className="mt-2 font-serif text-3xl font-light tracking-tight text-sumi sm:text-4xl"
           >
-            Give the Ritual of <em className="italic">Creation</em>
+            Gift a Custom <em className="italic">Fragrance</em>
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-stone">
-            Presented in a tactile Japandi keepsake box sealed with brushed gold
-            linen tape. Inside rests a letterpress discovery voucher and QR
-            pass inviting the recipient to design, name, and receive their own
-            custom 50mL Eau de Parfum—with complimentary tracked delivery.
+            A physical keepsake box containing a discovery voucher and QR pass.
+            The recipient scans the card to compose, name, and receive their
+            own custom 50mL Eau de Parfum with complimentary shipping.
           </p>
 
           <ul className="mt-5 space-y-2 border-y border-travertine py-4 text-xs text-sumi">
             <li className="flex items-center gap-2.5">
               <Gift className="h-3.5 w-3.5 shrink-0 text-champagne" strokeWidth={1.25} />
-              <span>Includes one personalized 50mL bespoke fragrance</span>
+              <span>Includes one personalized 50mL custom bottle</span>
             </li>
             <li className="flex items-center gap-2.5">
-              <Sparkles className="h-3.5 w-3.5 shrink-0 text-champagne" strokeWidth={1.25} />
+              <QrCode className="h-3.5 w-3.5 shrink-0 text-champagne" strokeWidth={1.25} />
               <span>Digital Atelier QR pass with no expiration date</span>
             </li>
           </ul>
@@ -270,7 +269,7 @@ export function GiftingExperience() {
 
             <div>
               <label htmlFor="gift-note" className="atelier-label text-sumi">
-                Handwritten Card Note{" "}
+                Gift Card Note{" "}
                 <span className="normal-case tracking-normal text-stone">
                   (optional)
                 </span>
@@ -281,7 +280,7 @@ export function GiftingExperience() {
                 maxLength={140}
                 value={giftNote}
                 onChange={(e) => setGiftNote(e.target.value)}
-                placeholder="Compose a short dedication for the enclosure card..."
+                placeholder="Add a short message for the card..."
                 className="mt-1.5 w-full rounded-[2px] border border-travertine bg-washi px-3.5 py-2.5 text-[16px] text-sumi placeholder:text-stone/65 focus:border-champagne focus:outline-none sm:text-sm"
               />
             </div>
@@ -307,18 +306,17 @@ export function GiftingExperience() {
       >
         <div className="lg:col-span-5">
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-champagne">
-            02 · Bespoke Weddings &amp; Private Events
+            02 · Weddings &amp; Private Events
           </p>
           <h2
             id="events-heading"
             className="mt-2 font-serif text-3xl font-light tracking-tight text-sumi sm:text-4xl"
           >
-            Olfactory <em className="italic">Commissions</em>
+            Private <em className="italic">Commissions</em>
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-stone">
-            Mark milestones with scent composed exclusively for the room, the
-            season, and your guests. Available globally for intimate gatherings
-            and flagship activations.
+            Custom scent blending for weddings, dinners, and private
+            gatherings.
           </p>
 
           <div className="mt-8 space-y-5">
@@ -327,9 +325,9 @@ export function GiftingExperience() {
                 Couple&apos;s Wedding Scents
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-stone">
-                Two private blending sessions culminating in matching custom
-                flacons engraved with your date, plus optional 15mL favors
-                archived permanently in the Formula Vault.
+                Private blending sessions for two custom wedding-day bottles,
+                with optional travel-size favors archived in the Formula Vault
+                for future refills.
               </p>
             </div>
             <div className="border-l-2 border-travertine pl-4">
@@ -337,9 +335,8 @@ export function GiftingExperience() {
                 Private Blending Bars
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-stone">
-                Our portable hinoki-and-brass organ arrives on-site with a
-                perfumer guiding 15–150 guests through crafting and labeling their
-                own take-home Eau de Parfum.
+                An on-site scent bar where our perfumer guides 15–150 guests
+                through creating and labeling their own take-home fragrance.
               </p>
             </div>
           </div>
@@ -359,7 +356,7 @@ export function GiftingExperience() {
                 Thank you for reaching out
               </h3>
               <p className="mt-3 max-w-md text-sm leading-relaxed text-stone">
-                Our events concierge has logged your request for{" "}
+                We have logged your inquiry for{" "}
                 <strong className="font-medium text-sumi">{inquiryType}</strong>
                 {eventDate ? ` on ${eventDate}` : ""}. We will follow up at{" "}
                 <span className="font-mono text-xs text-sumi">{email}</span>{" "}
@@ -381,7 +378,7 @@ export function GiftingExperience() {
             </div>
           ) : (
             <form onSubmit={handleInquirySubmit} className="space-y-5">
-              <p className="atelier-label text-sumi">Private Inquiry</p>
+              <p className="atelier-label text-sumi">Event Inquiry</p>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="sm:col-span-2">
@@ -467,7 +464,7 @@ export function GiftingExperience() {
                     htmlFor="inquiry-details"
                     className="font-mono text-[10px] uppercase tracking-[0.16em] text-stone"
                   >
-                    Notes or Atmosphere Vision{" "}
+                    Notes{" "}
                     <span className="normal-case tracking-normal">(optional)</span>
                   </label>
                   <textarea
@@ -475,7 +472,7 @@ export function GiftingExperience() {
                     rows={3}
                     value={details}
                     onChange={(e) => setDetails(e.target.value)}
-                    placeholder="Share your venue, season, or scent direction..."
+                    placeholder="Share your venue, timing, or scent preferences..."
                     className="mt-1.5 w-full rounded-[2px] border border-travertine bg-washi px-3.5 py-2.5 text-[16px] text-sumi placeholder:text-stone/65 focus:border-champagne focus:outline-none sm:text-sm"
                   />
                 </div>
@@ -486,10 +483,10 @@ export function GiftingExperience() {
                 id="events-inquiry-submit"
                 className="flex min-h-[48px] w-full items-center justify-center rounded-[2px] bg-sumi px-6 text-xs uppercase tracking-[0.18em] text-washi transition-colors duration-300 ease-out hover:bg-sumi/90"
               >
-                Submit Private Inquiry
+                Submit Inquiry
               </button>
               <p className="text-center text-[11px] text-stone">
-                Preview flow — no external email is sent in v2 mock mode.
+                Our team responds within two business days.
               </p>
             </form>
           )}

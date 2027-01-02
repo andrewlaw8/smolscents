@@ -1,10 +1,9 @@
 export const BRAND = {
   name: "ATELIER S",
   shortMark: "A·S",
-  tagline: "Bespoke Olfactory Architecture",
+  tagline: "Custom Fine Fragrance",
   description:
-    "Compose quiet, enduring fragrances from rare botanicals and molecular accords—compounded to order in small batches.",
-  originLine: "KYOTO · GRASSE",
+    "Custom Eau de Parfum blended to order in small batches from curated raw materials.",
   copyrightYear: 2026,
   concentrationLabel: "EDP 20%",
   eauDeParfumLabel: "EAU DE PARFUM",
@@ -13,8 +12,8 @@ export const BRAND = {
   maxNotesPerTier: 3,
   maxCustomNameLength: 24,
   maxDedicationLength: 32,
-  defaultCustomName: "UNTITLED NO. 01",
-  defaultDedication: "COMPOUNDED TO ORDER",
+  defaultCustomName: "UNTITLED",
+  defaultDedication: "",
   discoveryTrioPriceCents: 4200,
   discoveryTrioCreditCents: 4200,
   discoveryTrioMaxSlots: 3,

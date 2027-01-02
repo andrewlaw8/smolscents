@@ -24,7 +24,7 @@ export function BottlePreviewSvg({
   volumeMl = 50,
   customName,
   dedicationLine,
-  formulaCode = "AS-001",
+  formulaCode,
   size = "lg",
   className = "",
 }: BottlePreviewSvgProps) {
@@ -33,11 +33,10 @@ export function BottlePreviewSvg({
   const displayName = (
     isCustomNamed ? customName!.trim() : BRAND.defaultCustomName
   ).toUpperCase();
-  const displayDedication = (
+  const displayDedication =
     dedicationLine && dedicationLine.trim().length > 0
-      ? dedicationLine.trim()
-      : BRAND.defaultDedication
-  ).toUpperCase();
+      ? dedicationLine.trim().toUpperCase()
+      : "";
 
   // Compute font sizing for the bottle label so 1..24 chars always fit cleanly
   const nameFontSize =
@@ -292,7 +291,7 @@ export function BottlePreviewSvg({
               {BRAND.name}
             </text>
 
-            {/* Formula Spec Line */}
+            {/* Spec Line */}
             <text
               x={labelCenterX}
               y={geometry.label.y + 29}
@@ -302,7 +301,9 @@ export function BottlePreviewSvg({
               letterSpacing="1.1"
               style={{ fontFamily: "var(--font-ibm-mono), monospace" }}
             >
-              {`${formulaCode} · ${BRAND.concentrationLabel}`}
+              {formulaCode
+                ? `${formulaCode} · ${BRAND.concentrationLabel}`
+                : BRAND.concentrationLabel}
             </text>
 
             <line
@@ -317,7 +318,7 @@ export function BottlePreviewSvg({
             {/* Custom Fragrance Name */}
             <text
               x={labelCenterX}
-              y={geometry.label.y + 57}
+              y={geometry.label.y + (displayDedication ? 57 : 63)}
               textAnchor="middle"
               fill={isCustomNamed ? "#1C1B1A" : "#6E6A65"}
               fontSize={shape === "slender" ? Math.min(nameFontSize, 8.6) : nameFontSize}
@@ -328,18 +329,20 @@ export function BottlePreviewSvg({
               {truncateText(displayName, shape === "slender" ? 15 : 22)}
             </text>
 
-            {/* Dedication / Subtitle */}
-            <text
-              x={labelCenterX}
-              y={geometry.label.y + 72}
-              textAnchor="middle"
-              fill="#6E6A65"
-              fontSize="5.1"
-              letterSpacing="0.9"
-              style={{ fontFamily: "var(--font-jakarta), sans-serif" }}
-            >
-              {truncateText(displayDedication, shape === "slender" ? 18 : 26)}
-            </text>
+            {/* Optional Dedication / Subtitle */}
+            {displayDedication && (
+              <text
+                x={labelCenterX}
+                y={geometry.label.y + 72}
+                textAnchor="middle"
+                fill="#6E6A65"
+                fontSize="5.1"
+                letterSpacing="0.9"
+                style={{ fontFamily: "var(--font-jakarta), sans-serif" }}
+              >
+                {truncateText(displayDedication, shape === "slender" ? 18 : 26)}
+              </text>
+            )}
 
             {/* Bottom Rule */}
             <line
